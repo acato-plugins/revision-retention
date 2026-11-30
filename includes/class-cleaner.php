@@ -43,13 +43,6 @@ class Cleaner {
 	public const COUNTS_TRANSIENT = 'rvrt_revision_counts';
 
 	/**
-	 * How long counts() trusts its transient, in seconds.
-	 *
-	 * @var int
-	 */
-	private const COUNTS_TTL = 5 * MINUTE_IN_SECONDS;
-
-	/**
 	 * What counts() found, for the rest of the request.
 	 *
 	 * @var array<string, int>|null
@@ -95,6 +88,11 @@ class Cleaner {
 		$candidates = $this->candidates( array_keys( $rules ), $this->loosest_cutoff( $rules ), $cursor, $batch_size );
 
 		if ( [] === $candidates ) {
+			// The sweep has got to the end: a good moment to count again.
+			if ( ! $dry_run ) {
+				self::flush_counts();
+			}
+
 			return new SweepResult( $cursor, 0, 0, true, $dry_run );
 		}
 
@@ -168,9 +166,16 @@ class Cleaner {
 			self::$sweeping = false;
 		}
 
-		if ( ! $dry_run && $removed > 0 ) {
-			self::flush_counts();
+		$done = ! $capped && count( $candidates ) < $batch_size;
 
+		// Counted again after a batch that removed anything, and at the end of
+		// every sweep, so a site that keeps its counts for days still sees
+		// fresh numbers after each scheduled run.
+		if ( ! $dry_run && ( $removed > 0 || $done ) ) {
+			self::flush_counts();
+		}
+
+		if ( ! $dry_run && $removed > 0 ) {
 			/**
 			 * Fires once after a batch has removed revisions.
 			 *
@@ -188,7 +193,7 @@ class Cleaner {
 			$last,
 			$processed,
 			$removed,
-			! $capped && count( $candidates ) < $batch_size,
+			$done,
 			$dry_run,
 			$this->describe_posts( $affected ),
 			count( $affected )
@@ -463,10 +468,14 @@ class Cleaner {
 	 *
 	 * The query joins every revision to its parent, and the settings screen,
 	 * the abilities and WP-CLI all ask for it, the screen twice per view. So
-	 * the answer is kept for the rest of the request and, for a few minutes,
-	 * in a transient. A real sweep that removed anything drops both, so the
-	 * numbers after a sweep are always fresh; revisions saved since are
-	 * counted once the transient runs out.
+	 * the answer is kept for the rest of the request and in a transient, for
+	 * as long as the counts_cache setting allows: minutes on a busy site, days
+	 * on a quiet one. A real sweep drops both when it removes anything and
+	 * when it finishes, so the numbers after a sweep are always fresh;
+	 * revisions saved since are counted once the cache runs out.
+	 *
+	 * The transient remembers when it was counted, so shortening the setting
+	 * takes effect at once rather than when the old, longer expiry runs out.
 	 *
 	 * @return array<string, int> Counts keyed by post type slug.
 	 */
@@ -476,9 +485,10 @@ class Cleaner {
 		}
 
 		$cached = get_transient( self::COUNTS_TRANSIENT );
+		$ttl    = Settings::counts_cache_seconds();
 
-		if ( is_array( $cached ) ) {
-			self::$counts = array_map( 'intval', $cached );
+		if ( is_array( $cached ) && is_array( $cached['counts'] ?? null ) && (int) ( $cached['at'] ?? 0 ) + $ttl > time() ) {
+			self::$counts = array_map( 'intval', $cached['counts'] );
 
 			return self::$counts;
 		}
@@ -506,7 +516,14 @@ class Cleaner {
 		}
 
 		self::$counts = $counts;
-		set_transient( self::COUNTS_TRANSIENT, $counts, self::COUNTS_TTL );
+		set_transient(
+			self::COUNTS_TRANSIENT,
+			[
+				'at'     => time(),
+				'counts' => $counts,
+			],
+			$ttl
+		);
 
 		return $counts;
 	}

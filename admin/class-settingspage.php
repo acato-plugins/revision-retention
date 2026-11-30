@@ -1322,6 +1322,15 @@ class SettingsPage extends Singleton {
 				</td>
 			</tr>
 			<tr>
+				<th scope="row">
+					<label for="rvrt-counts-cache"><?php echo esc_html_x( 'Reuse revision counts for', 'field label', 'revision-retention' ); ?></label>
+				</th>
+				<td>
+					<?php $this->render_choice( 'counts_cache', 'rvrt-counts-cache', Settings::counts_caches(), $stored, $inherited, $inheritable ); ?>
+					<p class="description"><?php echo esc_html_x( 'Counting every revision is a heavy query, so the numbers on this screen, in WP-CLI and in the abilities are reused for this long. They are counted again after every sweep, so a quiet site can keep them for days.', 'field description', 'revision-retention' ); ?></p>
+				</td>
+			</tr>
+			<tr>
 				<th scope="row"><?php echo esc_html_x( 'On removal', 'field label', 'revision-retention' ); ?></th>
 				<td>
 					<?php $this->render_bool( 'remove_data_on_uninstall', 'rvrt-remove-data', _x( 'Remove all data of this plugin when it is uninstalled', 'checkbox label', 'revision-retention' ), $stored, $inherited, $inheritable ); ?>

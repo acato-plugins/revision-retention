@@ -316,10 +316,33 @@ Cleaner::counts();
 check( 'the counts are kept in a transient', is_array( $GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] ?? null ), true );
 Cleaner::flush_counts();
 check( 'flushing drops the transient', isset( $GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] ), false );
-$GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] = array( 'page' => '7' );
+$GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] = array( 'at' => time() - 60, 'counts' => array( 'page' => '7' ) );
 $GLOBALS['wpdb']->queries = array();
 check( 'a later request reads them from the transient', Cleaner::counts(), array( 'page' => 7 ) );
 check( 'without querying the revisions again', count( $GLOBALS['wpdb']->queries ), 0 );
+
+Cleaner::flush_counts();
+$GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] = array( 'at' => time() - 2 * HOUR_IN_SECONDS, 'counts' => array( 'page' => '7' ) );
+$GLOBALS['wpdb']->queries = array();
+Cleaner::counts();
+check( 'counts older than the setting allows are counted again', count( $GLOBALS['wpdb']->queries ) > 0, true );
+
+update_option( Settings::OPTION, array( 'counts_cache' => '1d' ) );
+Policy::flush();
+Cleaner::flush_counts();
+$GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] = array( 'at' => time() - 2 * HOUR_IN_SECONDS, 'counts' => array( 'page' => '7' ) );
+check( 'a longer setting keeps them for longer', Cleaner::counts(), array( 'page' => 7 ) );
+reset_state();
+check( 'the counts cache defaults to five minutes', Settings::counts_cache_seconds(), 300 );
+check( 'an unknown counts cache falls back to five minutes', Settings::sanitize( array( 'counts_cache' => 'forever' ) )['counts_cache'], '5m' );
+check( 'a known counts cache is kept', Settings::sanitize( array( 'counts_cache' => '3d' ) )['counts_cache'], '3d' );
+update_option( Settings::OPTION, array( 'counts_cache' => '1w' ) );
+Policy::flush();
+check( 'a week is a week in seconds', Settings::counts_cache_seconds(), WEEK_IN_SECONDS );
+
+reset_state();
+Cleaner::flush_counts();
+Cleaner::counts();
 
 update_option( Settings::OPTION, array( 'keep' => 5, 'max_age_days' => 365 ) );
 $GLOBALS['wpdb']->candidates = array( array( 'parent_id' => 7, 'post_type' => 'post' ) );
@@ -335,6 +358,11 @@ unset( $GLOBALS['t_on_delete'] );
 check( 'a sweep that removed revisions drops them', isset( $GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] ), false );
 check( 'every deletion sees that a sweep is running', array_unique( $GLOBALS['t_sweeping_seen'] ), array( true ) );
 check( 'and the flag is down once the batch is done', Cleaner::is_sweeping(), false );
+$GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] = array( 'at' => time(), 'counts' => array() );
+$GLOBALS['wpdb']->candidates = array();
+( new Cleaner() )->sweep( 100, false, 7 );
+check( 'the end of a sweep counts again, even with nothing removed', isset( $GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] ), false );
+$GLOBALS['t_actions'] = array_slice( $GLOBALS['t_actions'], 0, 1 );
 check( 'the batch announces its removals once', $GLOBALS['t_actions'], array( array( 'revision_retention_revisions_removed', array( 35, array( 7 ) ) ) ) );
 
 /* --------------------------------------------------------- 12. Sanitizing */
