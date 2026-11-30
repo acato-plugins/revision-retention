@@ -20,6 +20,7 @@ require_once __DIR__ . '/includes/class-retentionrule.php';
 require_once __DIR__ . '/includes/class-posttypes.php';
 require_once __DIR__ . '/includes/class-settings.php';
 require_once __DIR__ . '/includes/class-scheduler.php';
+require_once __DIR__ . '/includes/class-cleaner.php';
 require_once __DIR__ . '/includes/class-cronhealth.php';
 require_once __DIR__ . '/includes/class-log.php';
 require_once __DIR__ . '/includes/class-upgrade.php';
@@ -29,6 +30,7 @@ require_once __DIR__ . '/admin/class-tour.php';
 
 use Acato\RevisionRetention\Admin\RatingNotice;
 use Acato\RevisionRetention\Admin\Tour;
+use Acato\RevisionRetention\Includes\Cleaner;
 use Acato\RevisionRetention\Includes\CronHealth;
 use Acato\RevisionRetention\Includes\Log;
 use Acato\RevisionRetention\Includes\Plugin;
@@ -49,6 +51,7 @@ function rvrt_uninstall_site(): void {
 	wp_clear_scheduled_hook( Scheduler::HOOK );
 	wp_clear_scheduled_hook( Log::PRUNE_HOOK );
 	delete_option( Scheduler::LOCK_OPTION );
+	delete_transient( Cleaner::COUNTS_TRANSIENT );
 
 	if ( empty( Settings::get( 'remove_data_on_uninstall' ) ) ) {
 		return;

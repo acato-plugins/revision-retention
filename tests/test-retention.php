@@ -309,6 +309,34 @@ check( 'the candidate query excludes autosaves', $looked_for_parents, true );
 check( 'the batch revisions query excludes autosaves', $looked_for_one, true );
 check( 'and the counts query does too', str_contains( Cleaner::counts() === array() ? implode( '', array_column( $GLOBALS['wpdb']->queries, 'query' ) ) : implode( '', array_column( $GLOBALS['wpdb']->queries, 'query' ) ), 'post_name NOT LIKE %s' ), true );
 
+echo "\nCleaner::counts cache\n";
+reset_state();
+Cleaner::flush_counts();
+Cleaner::counts();
+check( 'the counts are kept in a transient', is_array( $GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] ?? null ), true );
+Cleaner::flush_counts();
+check( 'flushing drops the transient', isset( $GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] ), false );
+$GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] = array( 'page' => '7' );
+$GLOBALS['wpdb']->queries = array();
+check( 'a later request reads them from the transient', Cleaner::counts(), array( 'page' => 7 ) );
+check( 'without querying the revisions again', count( $GLOBALS['wpdb']->queries ), 0 );
+
+update_option( Settings::OPTION, array( 'keep' => 5, 'max_age_days' => 365 ) );
+$GLOBALS['wpdb']->candidates = array( array( 'parent_id' => 7, 'post_type' => 'post' ) );
+$GLOBALS['wpdb']->revisions  = array( 7 => $revisions );
+$GLOBALS['t_actions'] = array();
+( new Cleaner() )->sweep( 100, true );
+check( 'a dry run leaves the counts alone', isset( $GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] ), true );
+check( 'a dry run announces nothing', $GLOBALS['t_actions'], array() );
+$GLOBALS['t_sweeping_seen'] = array();
+$GLOBALS['t_on_delete'] = fn() => $GLOBALS['t_sweeping_seen'][] = Cleaner::is_sweeping();
+( new Cleaner() )->sweep( 100, false );
+unset( $GLOBALS['t_on_delete'] );
+check( 'a sweep that removed revisions drops them', isset( $GLOBALS['t_transients'][ Cleaner::COUNTS_TRANSIENT ] ), false );
+check( 'every deletion sees that a sweep is running', array_unique( $GLOBALS['t_sweeping_seen'] ), array( true ) );
+check( 'and the flag is down once the batch is done', Cleaner::is_sweeping(), false );
+check( 'the batch announces its removals once', $GLOBALS['t_actions'], array( array( 'revision_retention_revisions_removed', array( 35, array( 7 ) ) ) ) );
+
 /* --------------------------------------------------------- 12. Sanitizing */
 echo "\nSettings::sanitize\n";
 reset_state();

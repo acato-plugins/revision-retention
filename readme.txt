@@ -99,6 +99,14 @@ Its **Logs** tab brings the log of every site together, so you can see what was 
     // Change which post types can have a policy at all.
     add_filter( 'revision_retention_eligible_post_types', $callback );
 
+    // Clear a cache once per sweep batch rather than for every revision it deletes.
+    add_action( 'deleted_post', function () {
+        if ( ! \Acato\RevisionRetention\Includes\Cleaner::is_sweeping() ) {
+            my_clear_cache();
+        }
+    } );
+    add_action( 'revision_retention_revisions_removed', 'my_clear_cache' );
+
 = Abilities (WordPress 7.1) =
 
 On WordPress 7.1 and later the plugin registers its work with the Abilities API, in the `revision-retention` category:
@@ -114,6 +122,8 @@ They work on the current site and ask for `manage_options`, the capability that 
     $status = wp_get_ability( 'revision-retention/get-status' )->execute();
 
 Deletion goes through `wp_delete_post_revision()` rather than a bulk query, so post meta and term relationships are cleaned up the way WordPress expects and other plugins see the hooks they are listening for.
+
+That also means whatever another plugin does when a post is deleted runs once for every revision. A plugin that clears a cache on each deletion can clear it once per batch instead; see *For developers*.
 
 Development happens at [github.com/acato-plugins/revision-retention](https://github.com/acato-plugins/revision-retention).
 
