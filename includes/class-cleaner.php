@@ -36,11 +36,25 @@ class Cleaner {
 	private const AUTOSAVE_SUFFIX = '-autosave-v1';
 
 	/**
+	 * Transient that keeps what counts() found between requests.
+	 *
+	 * @var string
+	 */
+	public const COUNTS_TRANSIENT = 'rvrt_revision_counts';
+
+	/**
 	 * What counts() found, for the rest of the request.
 	 *
 	 * @var array<string, int>|null
 	 */
 	private static ?array $counts = null;
+
+	/**
+	 * Whether a batch is deleting revisions right now.
+	 *
+	 * @var bool
+	 */
+	private static bool $sweeping = false;
 
 	/**
 	 * How many posts' revisions are read in one query.
@@ -74,6 +88,11 @@ class Cleaner {
 		$candidates = $this->candidates( array_keys( $rules ), $this->loosest_cutoff( $rules ), $cursor, $batch_size );
 
 		if ( [] === $candidates ) {
+			// The sweep has got to the end: a good moment to count again.
+			if ( ! $dry_run ) {
+				self::flush_counts();
+			}
+
 			return new SweepResult( $cursor, 0, 0, true, $dry_run );
 		}
 
@@ -94,58 +113,87 @@ class Cleaner {
 		$affected  = [];
 		$revisions = [];
 
-		foreach ( $candidates as $candidate ) {
-			$parent_id = (int) ( $candidate['parent_id'] ?? 0 );
-			$last      = $parent_id;
-			++$processed;
+		// Set for the whole batch, so code on the delete_post hooks can tell a
+		// sweep from someone deleting one post, and leave work such as a cache
+		// flush for revision_retention_revisions_removed instead of doing it
+		// for every revision. It is dropped again however the batch ends.
+		self::$sweeping = ! $dry_run;
 
-			// The revisions are read for a few posts at a time: one query per
-			// post was a query too many, all of a batch at once could be more
-			// rows than memory holds when posts carry thousands, and the posts
-			// past the deletion cap are never read at all.
-			if ( 0 === ( $processed - 1 ) % self::REVISIONS_CHUNK ) {
-				$chunk     = array_slice( $candidates, $processed - 1, self::REVISIONS_CHUNK );
-				$revisions = $this->revisions_of( array_values( array_diff( array_map( 'intval', array_column( $chunk, 'parent_id' ) ), $excluded ) ) );
+		try {
+			foreach ( $candidates as $candidate ) {
+				$parent_id = (int) ( $candidate['parent_id'] ?? 0 );
+				$last      = $parent_id;
+				++$processed;
+
+				// The revisions are read for a few posts at a time: one query per
+				// post was a query too many, all of a batch at once could be more
+				// rows than memory holds when posts carry thousands, and the posts
+				// past the deletion cap are never read at all.
+				if ( 0 === ( $processed - 1 ) % self::REVISIONS_CHUNK ) {
+					$chunk     = array_slice( $candidates, $processed - 1, self::REVISIONS_CHUNK );
+					$revisions = $this->revisions_of( array_values( array_diff( array_map( 'intval', array_column( $chunk, 'parent_id' ) ), $excluded ) ) );
+				}
+
+				if ( in_array( $parent_id, $excluded, true ) ) {
+					continue;
+				}
+
+				$rule = $rules[ (string) ( $candidate['post_type'] ?? '' ) ] ?? null;
+
+				if ( ! $rule instanceof RetentionRule ) {
+					continue;
+				}
+
+				$outcome  = $this->clean_post( $revisions[ $parent_id ] ?? [], $rule, $dry_run );
+				$removed += $outcome['removed'];
+
+				if ( $outcome['removed'] > 0 ) {
+					$affected[ $parent_id ] = $outcome;
+				}
+
+				// The cap is checked between posts rather than inside one. Stopping
+				// half way through a post would move the cursor past revisions that
+				// still fall outside the policy, and nothing would come back for
+				// them until the sweep started over. Overshooting the cap by one
+				// post is the cheaper mistake.
+				if ( $max_deletions > 0 && $removed >= $max_deletions ) {
+					$capped = true;
+
+					break;
+				}
 			}
+		} finally {
+			self::$sweeping = false;
+		}
 
-			if ( in_array( $parent_id, $excluded, true ) ) {
-				continue;
-			}
+		$done = ! $capped && count( $candidates ) < $batch_size;
 
-			$rule = $rules[ (string) ( $candidate['post_type'] ?? '' ) ] ?? null;
-
-			if ( ! $rule instanceof RetentionRule ) {
-				continue;
-			}
-
-			$outcome  = $this->clean_post( $revisions[ $parent_id ] ?? [], $rule, $dry_run );
-			$removed += $outcome['removed'];
-
-			if ( $outcome['removed'] > 0 ) {
-				$affected[ $parent_id ] = $outcome;
-			}
-
-			// The cap is checked between posts rather than inside one. Stopping
-			// half way through a post would move the cursor past revisions that
-			// still fall outside the policy, and nothing would come back for
-			// them until the sweep started over. Overshooting the cap by one
-			// post is the cheaper mistake.
-			if ( $max_deletions > 0 && $removed >= $max_deletions ) {
-				$capped = true;
-
-				break;
-			}
+		// Counted again after a batch that removed anything, and at the end of
+		// every sweep, so a site that keeps its counts for days still sees
+		// fresh numbers after each scheduled run.
+		if ( ! $dry_run && ( $removed > 0 || $done ) ) {
+			self::flush_counts();
 		}
 
 		if ( ! $dry_run && $removed > 0 ) {
-			self::$counts = null;
+			/**
+			 * Fires once after a batch has removed revisions.
+			 *
+			 * The place for work that the delete_post hooks would otherwise do
+			 * for every revision, such as clearing a cache: skip it there while
+			 * Cleaner::is_sweeping() is true and do it here, once per batch.
+			 *
+			 * @param int             $removed  Revisions the batch removed.
+			 * @param array<int, int> $post_ids The posts they belonged to.
+			 */
+			do_action( 'revision_retention_revisions_removed', $removed, array_keys( $affected ) );
 		}
 
 		return new SweepResult(
 			$last,
 			$processed,
 			$removed,
-			! $capped && count( $candidates ) < $batch_size,
+			$done,
 			$dry_run,
 			$this->describe_posts( $affected ),
 			count( $affected )
@@ -235,6 +283,11 @@ class Cleaner {
 			// Only what is actually gone counts. A revision another request
 			// deleted first, or one a plugin refused to let go, is no longer
 			// or still there, and counting it would overstate the sweep.
+			//
+			// Each deletion fires the delete_post hooks, and whatever other
+			// plugins hang on them runs once per revision. One that clears a
+			// cache there can check is_sweeping() and clear it once on
+			// revision_retention_revisions_removed instead.
 			if ( ! $dry_run ) {
 				$deleted = wp_delete_post_revision( (int) ( $revision['ID'] ?? 0 ) );
 
@@ -413,9 +466,16 @@ class Cleaner {
 	/**
 	 * How many revisions are stored, per post type.
 	 *
-	 * The settings screen shows these twice, among the stats and in the post
-	 * types table, and the query joins every revision to its parent, so the
-	 * answer is kept for the rest of the request. A real sweep drops it.
+	 * The query joins every revision to its parent, and the settings screen,
+	 * the abilities and WP-CLI all ask for it, the screen twice per view. So
+	 * the answer is kept for the rest of the request and in a transient, for
+	 * as long as the counts_cache setting allows: minutes on a busy site, days
+	 * on a quiet one. A real sweep drops both when it removes anything and
+	 * when it finishes, so the numbers after a sweep are always fresh;
+	 * revisions saved since are counted once the cache runs out.
+	 *
+	 * The transient remembers when it was counted, so shortening the setting
+	 * takes effect at once rather than when the old, longer expiry runs out.
 	 *
 	 * @return array<string, int> Counts keyed by post type slug.
 	 */
@@ -424,9 +484,18 @@ class Cleaner {
 			return self::$counts;
 		}
 
+		$cached = get_transient( self::COUNTS_TRANSIENT );
+		$ttl    = Settings::counts_cache_seconds();
+
+		if ( is_array( $cached ) && is_array( $cached['counts'] ?? null ) && (int) ( $cached['at'] ?? 0 ) + $ttl > time() ) {
+			self::$counts = array_map( 'intval', $cached['counts'] );
+
+			return self::$counts;
+		}
+
 		global $wpdb;
 
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Reported on the settings screen and by WP-CLI, where a stale count would be misleading.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Cached in a transient above; the object cache cannot hold a join across every revision and drop it when a sweep deletes.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
 				"SELECT p.post_type AS post_type, COUNT(*) AS total
@@ -447,7 +516,36 @@ class Cleaner {
 		}
 
 		self::$counts = $counts;
+		set_transient(
+			self::COUNTS_TRANSIENT,
+			[
+				'at'     => time(),
+				'counts' => $counts,
+			],
+			$ttl
+		);
 
 		return $counts;
+	}
+
+	/**
+	 * Whether a batch is deleting revisions right now.
+	 *
+	 * True only during a real sweep, never during a preview.
+	 *
+	 * @return bool
+	 */
+	public static function is_sweeping(): bool {
+		return self::$sweeping;
+	}
+
+	/**
+	 * Forget the revision counts, so the next counts() asks the database.
+	 *
+	 * @return void
+	 */
+	public static function flush_counts(): void {
+		self::$counts = null;
+		delete_transient( self::COUNTS_TRANSIENT );
 	}
 }

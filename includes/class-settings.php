@@ -131,6 +131,32 @@ class Settings {
 	private const DEFAULT_LOG_RETENTION = 'quarter';
 
 	/**
+	 * How long the revision counts may be reused, in seconds.
+	 *
+	 * @var array<string, int>
+	 */
+	private const COUNTS_CACHE = [
+		'5m'  => 5 * MINUTE_IN_SECONDS,
+		'10m' => 10 * MINUTE_IN_SECONDS,
+		'15m' => 15 * MINUTE_IN_SECONDS,
+		'30m' => 30 * MINUTE_IN_SECONDS,
+		'1h'  => HOUR_IN_SECONDS,
+		'3h'  => 3 * HOUR_IN_SECONDS,
+		'6h'  => 6 * HOUR_IN_SECONDS,
+		'12h' => 12 * HOUR_IN_SECONDS,
+		'1d'  => DAY_IN_SECONDS,
+		'3d'  => 3 * DAY_IN_SECONDS,
+		'1w'  => WEEK_IN_SECONDS,
+	];
+
+	/**
+	 * How long the revision counts are reused unless a site says otherwise.
+	 *
+	 * @var string
+	 */
+	private const DEFAULT_COUNTS_CACHE = '5m';
+
+	/**
 	 * Smallest and largest number of posts one batch may work through.
 	 *
 	 * @var int
@@ -171,6 +197,7 @@ class Settings {
 			'max_deletions'            => 1000,
 			'log_enabled'              => true,
 			'log_retention'            => self::DEFAULT_LOG_RETENTION,
+			'counts_cache'             => self::DEFAULT_COUNTS_CACHE,
 			'remove_data_on_uninstall' => false,
 			'dashboard_widget'         => false,
 			'widget_roles'             => [],
@@ -213,6 +240,7 @@ class Settings {
 			'max_deletions'            => 'int',
 			'log_enabled'              => 'bool',
 			'log_retention'            => 'enum',
+			'counts_cache'             => 'enum',
 			'remove_data_on_uninstall' => 'bool',
 			'dashboard_widget'         => 'bool',
 			'walkthrough'              => 'bool',
@@ -263,6 +291,36 @@ class Settings {
 		$retention = '' !== $retention ? $retention : (string) self::get( 'log_retention' );
 
 		return self::LOG_RETENTION[ $retention ] ?? self::LOG_RETENTION[ self::DEFAULT_LOG_RETENTION ];
+	}
+
+	/**
+	 * How long the revision counts can be reused, labelled for the screen.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function counts_caches(): array {
+		return [
+			'5m'  => _x( '5 minutes', 'counts cache', 'revision-retention' ),
+			'10m' => _x( '10 minutes', 'counts cache', 'revision-retention' ),
+			'15m' => _x( '15 minutes', 'counts cache', 'revision-retention' ),
+			'30m' => _x( '30 minutes', 'counts cache', 'revision-retention' ),
+			'1h'  => _x( '1 hour', 'counts cache', 'revision-retention' ),
+			'3h'  => _x( '3 hours', 'counts cache', 'revision-retention' ),
+			'6h'  => _x( '6 hours', 'counts cache', 'revision-retention' ),
+			'12h' => _x( '12 hours', 'counts cache', 'revision-retention' ),
+			'1d'  => _x( '1 day', 'counts cache', 'revision-retention' ),
+			'3d'  => _x( '3 days', 'counts cache', 'revision-retention' ),
+			'1w'  => _x( '1 week', 'counts cache', 'revision-retention' ),
+		];
+	}
+
+	/**
+	 * Seconds the revision counts may be reused, for the choice currently configured.
+	 *
+	 * @return int
+	 */
+	public static function counts_cache_seconds(): int {
+		return self::COUNTS_CACHE[ (string) self::get( 'counts_cache' ) ] ?? self::COUNTS_CACHE[ self::DEFAULT_COUNTS_CACHE ];
 	}
 
 	/**
@@ -713,7 +771,11 @@ class Settings {
 	 */
 	private static function sanitize_choice( string $key, $value, string $fallback ): string {
 		$value   = is_string( $value ) ? $value : '';
-		$allowed = 'log_retention' === $key ? self::LOG_RETENTION : self::INTERVALS + [ self::WEEKDAYS => 0 ];
+		$allowed = match ( $key ) {
+			'log_retention' => self::LOG_RETENTION,
+			'counts_cache' => self::COUNTS_CACHE,
+			default => self::INTERVALS + [ self::WEEKDAYS => 0 ],
+		};
 
 		return isset( $allowed[ $value ] ) ? $value : $fallback;
 	}

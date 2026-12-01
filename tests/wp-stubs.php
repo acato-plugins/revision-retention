@@ -36,6 +36,7 @@ function update_site_option( $k, $v ) { $GLOBALS['t_site_options'][ $k ] = $v; r
 function delete_site_option( $k ) { unset( $GLOBALS['t_site_options'][ $k ] ); return true; }
 function add_filter( $h, $cb, $p = 10, $a = 1 ) { $GLOBALS['t_filters'][ $h ][] = $cb; }
 function add_action( $h, $cb, $p = 10, $a = 1 ) {}
+function do_action( $h, ...$args ) { $GLOBALS['t_actions'][] = array( $h, $args ); }
 function has_filter( $h ) { return ! empty( $GLOBALS["t_filters"][ $h ] ); }
 function apply_filters( $h, $v, ...$rest ) {
 	foreach ( $GLOBALS['t_filters'][ $h ] ?? array() as $cb ) { $v = $cb( $v, ...$rest ); }
@@ -60,6 +61,7 @@ function wp_cache_delete( $k, $g = '' ) { return true; }
 function wp_delete_post_revision( $id ) {
 	if ( in_array( (int) $id, $GLOBALS['t_undeletable'] ?? array(), true ) ) { return false; }
 	$GLOBALS['t_deleted'][] = (int) $id;
+	if ( isset( $GLOBALS['t_on_delete'] ) ) { ( $GLOBALS['t_on_delete'] )(); }
 	return true;
 }
 function add_option( $k, $v = '', $d = '', $a = null ) {
