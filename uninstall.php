@@ -23,6 +23,7 @@ require_once __DIR__ . '/includes/class-scheduler.php';
 require_once __DIR__ . '/includes/class-cleaner.php';
 require_once __DIR__ . '/includes/class-cronhealth.php';
 require_once __DIR__ . '/includes/class-log.php';
+require_once __DIR__ . '/includes/class-tally.php';
 require_once __DIR__ . '/includes/class-upgrade.php';
 require_once __DIR__ . '/includes/class-plugin.php';
 require_once __DIR__ . '/admin/class-ratingnotice.php';
@@ -36,6 +37,7 @@ use Acato\RevisionRetention\Includes\Log;
 use Acato\RevisionRetention\Includes\Plugin;
 use Acato\RevisionRetention\Includes\Scheduler;
 use Acato\RevisionRetention\Includes\Settings;
+use Acato\RevisionRetention\Includes\Tally;
 use Acato\RevisionRetention\Includes\Upgrade;
 
 /**
@@ -64,6 +66,7 @@ function rvrt_uninstall_site(): void {
 	delete_transient( CronHealth::EXCUSED );
 
 	Log::uninstall();
+	Tally::uninstall();
 }
 
 if ( ! is_multisite() ) {
@@ -108,6 +111,7 @@ delete_site_transient( Scheduler::NETWORK_TRANSIENT );
 
 if ( ! empty( Settings::network()['remove_data_on_uninstall'] ) ) {
 	delete_site_option( Settings::NETWORK_OPTION );
+	Tally::uninstall_network();
 	RatingNotice::uninstall();
 	Tour::uninstall();
 }

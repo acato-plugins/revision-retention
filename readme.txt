@@ -4,7 +4,7 @@ Tags: revisions, database, cleanup, performance, post types
 Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.2
-Stable tag: 1.8.0
+Stable tag: 1.9.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -47,6 +47,8 @@ There are also **Preview** and **Run one batch now** buttons on the settings scr
 = A log of every sweep =
 
 The log is on from the start, and every sweep that removes revisions gets an entry on the **Logs** tab: whether the schedule, somebody on the settings screen, WP-CLI or the plugin's run-sweep ability ran it, who that was, how many revisions it removed from how many posts, and per post type. A sweep spread over many batches is one entry. The tab shows them on a timeline, with a bar per day for the last month. Entries are kept for as long as you choose, from a week to a year, and older ones are deleted daily. Previews are never logged, and the log can be switched off on the Logs tab.
+
+The settings screen opens with the number of revisions removed since the plugin was installed, and the Dashboard widget shows it too. That total is kept apart from the log, so it still counts with the log switched off and after old entries are deleted. On multisite each site has its own, and the network's Logs tab gives the total for every site together. A site that ran the plugin before the total existed starts from what its log still holds.
 
 Each site keeps its own log, next to its own revisions. On multisite the network screen's **Logs** tab shows every site's log together on one timeline, with each entry naming the site it ran on and linking to that site's own log.
 
@@ -182,6 +184,12 @@ Translations are managed on [translate.wordpress.org](https://translate.wordpres
 6. The Dashboard widget: the sweeps of the last days, weeks or months, for this site or the whole network, and when the next one is due.
 
 == Changelog ==
+
+= 1.9.0 =
+* The settings screen opens with the number of revisions removed since the plugin was installed, linked to the **Logs** tab. The Dashboard widget shows it too, and on multisite the network's **Logs** tab and widget give the total for every site together. It is kept apart from the log, so it keeps counting with the log switched off and after old entries are deleted. A site that ran an earlier version starts from what its log still holds.
+* The revision counts on the settings screen, in WP-CLI and in the abilities are reused for five minutes rather than counted on every view, and counted again after every sweep. **Reuse revision counts for** on the **Advanced** tab keeps them longer, up to a week, for a site or the whole network.
+* For developers: `Cleaner::is_sweeping()` tells a sweep from a single deletion, and the new `revision_retention_revisions_removed` action fires once per batch, so work on the `delete_post` hooks can be done once per batch instead of for every revision.
+* The summary on the **Logs** tab reads "over the last year" rather than "over the last one year", and no longer changes the case of a translated word.
 
 = 1.8.0 =
 * The walkthrough no longer starts by itself, and the card beside the **Settings** menu is gone. Start it from the new **Start walkthrough** link beside **Settings** on the Plugins screen, tagged **New** until you have taken it, or from the link at the foot of the settings screen.

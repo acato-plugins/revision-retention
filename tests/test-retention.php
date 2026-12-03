@@ -13,6 +13,7 @@ use Acato\RevisionRetention\Includes\SweepResult;
 use Acato\RevisionRetention\Includes\Policy;
 use Acato\RevisionRetention\Includes\RetentionRule;
 use Acato\RevisionRetention\Includes\Settings;
+use Acato\RevisionRetention\Includes\Tally;
 use Acato\RevisionRetention\Includes\Upgrade;
 
 $pass = 0;
@@ -789,6 +790,71 @@ reset_state();
 update_option( Settings::OPTION, array( 'keep' => 9 ) );
 Upgrade::run();
 check( 'saved settings are left alone', get_option( Settings::OPTION ), array( 'keep' => 9 ) );
+
+/* ------------------------------------------- 24b. Running totals */
+echo "\nTally\n";
+reset_state();
+update_option( Settings::OPTION, array( 'keep' => 5, 'max_age_days' => 365 ) );
+$GLOBALS['wpdb']->candidates = array( array( 'parent_id' => 7, 'post_type' => 'post' ) );
+$GLOBALS['wpdb']->revisions  = array( 7 => $revisions );
+( new Cleaner() )->sweep( 100, true );
+check( 'a dry run adds nothing to the total', get_option( Tally::SITE_OPTION ), false );
+update_option( Log::DB_VERSION_OPTION, '1' );
+$GLOBALS['wpdb']->row = array( 'runs' => 14, 'revisions' => 30349, 'posts' => 2600 );
+check( 'a site without a total reads one from its log when asked', Tally::site(), 30349 );
+$GLOBALS['wpdb']->row = array( 'runs' => 1, 'revisions' => 1, 'posts' => 1 );
+check( 'and only that once', Tally::site(), 30349 );
+delete_option( Log::DB_VERSION_OPTION );
+delete_option( Tally::SITE_OPTION );
+( new Cleaner() )->sweep( 100, false );
+check( 'a real sweep starts the total, with the log off', Tally::site(), 35 );
+Tally::add( 4 );
+check( 'and later batches add to it', Tally::site(), 39 );
+check( 'on a single site the network total is the site total', Tally::network(), 39 );
+check( 'no network option is written outside a multisite', $GLOBALS['t_site_options'], array() );
+Tally::add( 0 );
+check( 'nothing removed adds nothing', Tally::site(), 39 );
+
+reset_state();
+// A site that swept before the totals existed: its log holds 120.
+update_option( Log::DB_VERSION_OPTION, '1' );
+$GLOBALS['wpdb']->row = array( 'runs' => 3, 'revisions' => 120, 'posts' => 9 );
+Upgrade::run();
+check( 'the upgrade starts an empty total from the log', Tally::site(), 120 );
+$GLOBALS['wpdb']->row = array( 'runs' => 1, 'revisions' => 10, 'posts' => 1 );
+Upgrade::run();
+check( 'and leaves a total that is there alone', Tally::site(), 120 );
+update_option( Tally::SITE_OPTION, 0 );
+Upgrade::run();
+check( 'a total of 0 counts as empty', Tally::site(), 10 );
+Tally::add( 5 );
+check( 'and is added to from there', Tally::site(), 15 );
+
+reset_state();
+// A site the upgrade has not reached yet, swept from the network first.
+update_option( Log::DB_VERSION_OPTION, '1' );
+$GLOBALS['wpdb']->row = array( 'runs' => 2, 'revisions' => 50, 'posts' => 4 );
+Tally::add( 6 );
+check( 'a missing total starts from the log, the batch on top', Tally::site(), 56 );
+
+reset_state();
+$GLOBALS['t_multisite'] = true;
+Tally::add( 35 );
+check( 'on a network, a batch counts for the site', Tally::site(), 35 );
+check( 'and for the network', Tally::network(), 35 );
+// Another site on the same network.
+$GLOBALS['t_options'] = array();
+Tally::add( 5 );
+check( 'another site keeps its own total', Tally::site(), 5 );
+check( 'while the network adds up both', Tally::network(), 40 );
+reset_state();
+$GLOBALS['t_multisite'] = true;
+check( 'a network without a total reads one from every log when asked', array( Tally::network(), get_site_option( Tally::NETWORK_OPTION ) ), array( 0, 0 ) );
+$GLOBALS['t_site_options'][ Tally::NETWORK_OPTION ] = 0;
+$GLOBALS['t_options'] = array();
+Upgrade::run();
+check( 'the upgrade starts both from the log, when empty', array( Tally::site(), Tally::network() ), array( 0, 0 ) );
+check( 'leaving options behind, so the next batch adds to them', array( get_option( Tally::SITE_OPTION ), get_site_option( Tally::NETWORK_OPTION ) ), array( 0, 0 ) );
 
 /* ------------------------------------------ 25. Updating from 1.5.0 */
 echo "\nUpdating a 1.5.0 site in place\n";

@@ -11,6 +11,7 @@ namespace Acato\RevisionRetention\Admin;
 
 use Acato\RevisionRetention\Includes\Log;
 use Acato\RevisionRetention\Includes\Settings;
+use Acato\RevisionRetention\Includes\Tally;
 use DateTimeImmutable;
 use DateTimeZone;
 use WP_Site;
@@ -83,6 +84,14 @@ class LogView {
 			$source = '';
 		}
 
+		// The site screen has the running total in its row of numbers at the
+		// top; the network screen has no such row, so its Logs tab leads with it.
+		// It is shown above the empty state too: the log may be off, or have
+		// let go of every entry, while the total still counts.
+		if ( $this->network ) {
+			$this->render_lifetime();
+		}
+
 		$totals = Log::totals( $this->network );
 
 		if ( 0 === $totals['runs'] ) {
@@ -100,7 +109,7 @@ class LogView {
 					<?php
 					echo wp_kses(
 						sprintf(
-							/* translators: 1: number of revisions, e.g. "3 revisions", 2: number of posts, e.g. "2 posts", 3: number of sweeps, e.g. "1 sweep", 4: how long entries are kept. */
+							/* translators: 1: number of revisions, e.g. "3 revisions", 2: number of posts, e.g. "2 posts", 3: number of sweeps, e.g. "1 sweep", 4: how long entries are kept, e.g. "year" or "three months". */
 							esc_html_x( '%1$s removed from %2$s in %3$s over the last %4$s.', 'log summary', 'revision-retention' ),
 							/* translators: %s: number of revisions. */
 							self::strong_count( _nx( '%s revision', '%s revisions', $totals['revisions'], 'log summary', 'revision-retention' ), $totals['revisions'] ),
@@ -108,7 +117,7 @@ class LogView {
 							self::strong_count( _nx( '%s post', '%s posts', $totals['posts'], 'log summary', 'revision-retention' ), $totals['posts'] ),
 							/* translators: %s: number of sweeps. */
 							self::strong_count( _nx( '%s sweep', '%s sweeps', $totals['runs'], 'log summary', 'revision-retention' ), $totals['runs'] ),
-							esc_html( mb_strtolower( Settings::log_retentions()[ (string) $setting ] ?? '' ) )
+							esc_html( self::describe_retention( (string) $setting ) )
 						),
 						[ 'strong' => [] ]
 					);
@@ -168,6 +177,8 @@ class LogView {
 					</span>
 				</p>
 			<?php } ?>
+
+			<?php $this->render_lifetime(); ?>
 
 			<?php if ( count( $periods ) > 1 ) { ?>
 				<div class="rvrt-period-switch" role="group" hidden aria-label="<?php echo esc_attr_x( 'Show the results', 'accessibility label', 'revision-retention' ); ?>">
@@ -270,6 +281,28 @@ class LogView {
 	}
 
 	/**
+	 * How long the log keeps entries, as the end of "over the last …".
+	 *
+	 * Strings of their own rather than the setting's labels in lower case:
+	 * changing the case of a translation breaks languages that capitalise
+	 * nouns, and "over the last one year" is not how anyone says it.
+	 *
+	 * @param string $retention A key of Settings::log_retentions(), or empty for the default.
+	 *
+	 * @return string
+	 */
+	private static function describe_retention( string $retention ): string {
+		return match ( $retention ) {
+			'week' => _x( 'week', 'log summary: over the last …', 'revision-retention' ),
+			'month' => _x( 'month', 'log summary: over the last …', 'revision-retention' ),
+			'half_year' => _x( 'six months', 'log summary: over the last …', 'revision-retention' ),
+			'year' => _x( 'year', 'log summary: over the last …', 'revision-retention' ),
+			// The default, which a network that never saved its settings has.
+			default => _x( 'three months', 'log summary: over the last …', 'revision-retention' ),
+		};
+	}
+
+	/**
 	 * What to show before anything has been logged.
 	 *
 	 * @return void
@@ -293,6 +326,46 @@ class LogView {
 				?>
 			</p>
 		</div>
+		<?php
+	}
+
+	/**
+	 * Revisions removed since the plugin was installed, on the site or the
+	 * network this view covers.
+	 *
+	 * @return int
+	 */
+	private function lifetime(): int {
+		return $this->network ? Tally::network() : Tally::site();
+	}
+
+	/**
+	 * The running total as a headline figure, when there is one.
+	 *
+	 * Unlike the totals around it, this one does not come from the log, so
+	 * it still counts what the log was switched off for or has let go of.
+	 *
+	 * @return void
+	 */
+	private function render_lifetime(): void {
+		$total = $this->lifetime();
+
+		if ( $total < 1 ) {
+			return;
+		}
+		?>
+		<p class="rvrt-lifetime">
+			<span class="rvrt-lifetime-value"><?php echo esc_html( number_format_i18n( $total ) ); ?></span>
+			<span class="rvrt-lifetime-label">
+				<?php
+				echo esc_html(
+					$this->network
+						? _nx( 'revision removed on the network since the plugin was installed', 'revisions removed on the network since the plugin was installed', $total, 'running total label', 'revision-retention' )
+						: _nx( 'revision removed since the plugin was installed', 'revisions removed since the plugin was installed', $total, 'running total label', 'revision-retention' )
+				);
+				?>
+			</span>
+		</p>
 		<?php
 	}
 

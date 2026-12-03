@@ -19,6 +19,7 @@ use Acato\RevisionRetention\Includes\Scheduler;
 use Acato\RevisionRetention\Includes\Settings;
 use Acato\RevisionRetention\Includes\Singleton;
 use Acato\RevisionRetention\Includes\SweepResult;
+use Acato\RevisionRetention\Includes\Tally;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -481,6 +482,13 @@ class SettingsPage extends Singleton {
 		$next   = (int) wp_next_scheduled( Scheduler::HOOK );
 		?>
 		<ul class="rvrt-stats" data-rvrt-region="stats">
+			<?php // First and highlighted: the one number that says what the plugin has done for the site so far. It leads to the log, where the sweeps behind it are. ?>
+			<li class="rvrt-stat-highlight">
+				<a class="rvrt-stat-link" href="<?php echo esc_url( self::tab_url( 'logs' ) ); ?>" data-rvrt-goto="logs">
+					<span class="rvrt-stat-value"><?php echo esc_html( number_format_i18n( Tally::site() ) ); ?></span>
+					<span class="rvrt-stat-label"><?php echo esc_html_x( 'Removed since installation', 'statistic label', 'revision-retention' ); ?></span>
+				</a>
+			</li>
 			<li>
 				<span class="rvrt-stat-value"><?php echo esc_html( number_format_i18n( $total ) ); ?></span>
 				<span class="rvrt-stat-label"><?php echo esc_html_x( 'Revisions stored', 'statistic label', 'revision-retention' ); ?></span>

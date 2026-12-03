@@ -253,6 +253,22 @@
 			}
 		};
 
+		// A link elsewhere on the screen that leads to a tab, such as the
+		// running total to the log, opens it in place rather than reloading.
+		// Listened for on the document, since the numbers at the top are
+		// replaced when another tab brings them up to date.
+		document.addEventListener( 'click', ( event ) => {
+			const link = event.target.closest?.( '[data-rvrt-goto]' );
+			const tab = link && tabs.find( ( candidate ) => candidate.getAttribute( 'aria-controls' ) === `rvrt-panel-${ link.dataset.rvrtGoto }` );
+
+			if ( ! tab ) {
+				return;
+			}
+
+			event.preventDefault();
+			select( tab, true );
+		} );
+
 		tabs.forEach( ( tab, index ) => {
 			tab.addEventListener( 'click', ( event ) => {
 				event.preventDefault();

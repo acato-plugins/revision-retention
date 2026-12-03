@@ -34,6 +34,13 @@ function delete_option( $k ) { unset( $GLOBALS['t_options'][ $k ] ); return true
 function get_site_option( $k, $d = false ) { return $GLOBALS['t_site_options'][ $k ] ?? $d; }
 function update_site_option( $k, $v ) { $GLOBALS['t_site_options'][ $k ] = $v; return true; }
 function delete_site_option( $k ) { unset( $GLOBALS['t_site_options'][ $k ] ); return true; }
+function add_site_option( $k, $v ) {
+	if ( array_key_exists( $k, $GLOBALS['t_site_options'] ) ) { return false; }
+	$GLOBALS['t_site_options'][ $k ] = $v;
+	return true;
+}
+function get_current_network_id() { return 1; }
+function get_current_blog_id() { return 1; }
 function add_filter( $h, $cb, $p = 10, $a = 1 ) { $GLOBALS['t_filters'][ $h ][] = $cb; }
 function add_action( $h, $cb, $p = 10, $a = 1 ) {}
 function do_action( $h, ...$args ) { $GLOBALS['t_actions'][] = array( $h, $args ); }
@@ -135,6 +142,7 @@ class WP_Post_Type { public $name = ''; public $labels; }
  */
 class Test_WPDB {
 	public $prefix = 'wp_';
+	public $base_prefix = 'wp_';
 	public $posts = 'wp_posts';
 	public $candidates = array();
 	public $revisions = array();
@@ -147,9 +155,19 @@ class Test_WPDB {
 	public $lock = null;
 	public $lock_released_meanwhile = false;
 	public $options = 'wp_options';
+	public $sitemeta = 'wp_sitemeta';
+	public function get_col( $q ) { return array(); }
 	public function query( $q ) {
 		$sql  = is_array( $q ) ? $q['query'] : $q;
 		$args = is_array( $q ) ? $q['args'] : array();
+		// The running totals: an UPDATE that adds to a stored number, which
+		// finds no row while the option is not there yet.
+		if ( str_contains( $sql, 'CAST(' ) ) {
+			$store = 'wp_sitemeta' === $args[0] ? 't_site_options' : 't_options';
+			if ( ! array_key_exists( $args[2], $GLOBALS[ $store ] ) ) { return 0; }
+			$GLOBALS[ $store ][ $args[2] ] = (int) $GLOBALS[ $store ][ $args[2] ] + (int) $args[1];
+			return 1;
+		}
 		// A LIKE '%:token' match, the way the lock names its owner.
 		$owns = fn( $like ) => null !== $this->lock && str_ends_with( $this->lock, substr( stripslashes( $like ), 1 ) );
 		if ( str_starts_with( $sql, 'INSERT IGNORE' ) ) {
@@ -224,4 +242,4 @@ spl_autoload_register(
 );
 
 define( 'RVRT_PLUGIN_FILE', __DIR__ . '/../revision-retention.php' );
-define( 'RVRT_VERSION', '1.8.0' );
+define( 'RVRT_VERSION', '1.9.0' );

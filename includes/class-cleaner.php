@@ -176,6 +176,10 @@ class Cleaner {
 		}
 
 		if ( ! $dry_run && $removed > 0 ) {
+			// Counted here rather than from the log, which can be switched
+			// off and forgets old entries.
+			Tally::add( $removed );
+
 			/**
 			 * Fires once after a batch has removed revisions.
 			 *

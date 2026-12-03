@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Revision Retention 1.8.0\n"
+"Project-Id-Version: Revision Retention 1.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/revision-retention\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-18T08:25:43+00:00\n"
+"POT-Creation-Date: 2026-12-03T09:27:20+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Domain: revision-retention\n"
 
@@ -152,233 +152,258 @@ msgid_plural "On %s sites the cleanup is overdue."
 msgstr[0] ""
 msgstr[1] ""
 
-#. translators: 1: number of revisions, e.g. "3 revisions", 2: number of posts, e.g. "2 posts", 3: number of sweeps, e.g. "1 sweep", 4: how long entries are kept.
+#. translators: 1: number of revisions, e.g. "3 revisions", 2: number of posts, e.g. "2 posts", 3: number of sweeps, e.g. "1 sweep", 4: how long entries are kept, e.g. "year" or "three months".
 #. translators: 1: number of revisions, e.g. "3 revisions", 2: number of posts, e.g. "2 posts", 3: number of sweeps, e.g. "1 sweep", 4: how far back, e.g. "14 days" or "12 weeks".
-#: admin/class-logview.php:104 admin/class-logview.php:232
+#: admin/class-logview.php:113 admin/class-logview.php:243
 msgctxt "log summary"
 msgid "%1$s removed from %2$s in %3$s over the last %4$s."
 msgstr ""
 
-#: admin/class-logview.php:123
+#: admin/class-logview.php:132
 msgctxt "log empty state"
 msgid "Nothing in the log matches this filter."
 msgstr ""
 
-#: admin/class-logview.php:153
+#: admin/class-logview.php:162
 msgctxt "chart period"
 msgid "Daily"
 msgstr ""
 
-#: admin/class-logview.php:154
+#: admin/class-logview.php:163
 msgctxt "chart period"
 msgid "Weekly"
 msgstr ""
 
-#: admin/class-logview.php:155
+#: admin/class-logview.php:164
 msgctxt "chart period"
 msgid "Monthly"
 msgstr ""
 
-#: admin/class-logview.php:166
+#: admin/class-logview.php:175
 msgctxt "dashboard widget link"
 msgid "See the Schedule tab"
 msgstr ""
 
-#: admin/class-logview.php:173
+#: admin/class-logview.php:184
 msgctxt "accessibility label"
 msgid "Show the results"
 msgstr ""
 
-#: admin/class-logview.php:199
+#: admin/class-logview.php:210
 msgctxt "dashboard widget link"
 msgid "View the log"
 msgstr ""
 
 #. translators: %s: how far back, e.g. "14 days" or "12 weeks".
-#: admin/class-logview.php:225
+#: admin/class-logview.php:236
 msgctxt "log summary"
 msgid "No revisions were removed in the last %s."
 msgstr ""
 
-#: admin/class-logview.php:281
+#: admin/class-logview.php:296
+msgctxt "log summary: over the last …"
+msgid "week"
+msgstr ""
+
+#: admin/class-logview.php:297
+msgctxt "log summary: over the last …"
+msgid "month"
+msgstr ""
+
+#: admin/class-logview.php:298
+msgctxt "log summary: over the last …"
+msgid "six months"
+msgstr ""
+
+#: admin/class-logview.php:299
+msgctxt "log summary: over the last …"
+msgid "year"
+msgstr ""
+
+#: admin/class-logview.php:301
+msgctxt "log summary: over the last …"
+msgid "three months"
+msgstr ""
+
+#: admin/class-logview.php:314
 msgctxt "log empty state"
 msgid "Nothing logged yet"
 msgstr ""
 
-#: admin/class-logview.php:285
+#: admin/class-logview.php:318
 msgctxt "log empty state"
 msgid "Every sweep that removes revisions on a site that keeps a log will appear here: which site, who or what ran it, and how much it took away."
 msgstr ""
 
-#: admin/class-logview.php:289
+#: admin/class-logview.php:322
 msgctxt "log empty state"
 msgid "Every sweep that removes revisions will appear here: who or what ran it, and how much it took away."
 msgstr ""
 
-#: admin/class-logview.php:290
+#: admin/class-logview.php:323
 msgctxt "log empty state"
 msgid "Switch the log on above, and every sweep that removes revisions will appear here: who or what ran it, and how much it took away."
 msgstr ""
 
-#: admin/class-logview.php:307
+#: admin/class-logview.php:380
 msgctxt "log filter"
 msgid "All"
 msgstr ""
 
-#: admin/class-logview.php:309
+#: admin/class-logview.php:382
 msgctxt "accessibility label"
 msgid "Show sweeps run by"
 msgstr ""
 
 #. translators: %s: the date the week starts on.
-#: admin/class-logview.php:356
+#: admin/class-logview.php:429
 msgctxt "chart tooltip"
 msgid "Week of %s"
 msgstr ""
 
 #. translators: %s: the date the week starts on.
-#: admin/class-logview.php:357
+#: admin/class-logview.php:430
 msgctxt "chart tooltip, month"
 msgid "F Y"
 msgstr ""
 
 #. translators: %s: number of weeks.
-#: admin/class-logview.php:389
+#: admin/class-logview.php:462
 msgctxt "chart axis"
 msgid "This week"
 msgstr ""
 
 #. translators: %s: number of months.
-#: admin/class-logview.php:394
+#: admin/class-logview.php:467
 msgctxt "chart axis"
 msgid "This month"
 msgstr ""
 
 #. translators: %s: number of days.
-#: admin/class-logview.php:398
+#: admin/class-logview.php:471
 msgctxt "chart axis"
 msgid "%s days ago"
 msgstr ""
 
 #. translators: %s: number of days.
-#: admin/class-logview.php:399
+#: admin/class-logview.php:472
 msgctxt "chart axis"
 msgid "Today"
 msgstr ""
 
-#: admin/class-logview.php:538
+#: admin/class-logview.php:611
 msgctxt "post type fallback"
 msgid "Other"
 msgstr ""
 
-#: admin/class-logview.php:597
+#: admin/class-logview.php:670
 msgctxt "log actor"
 msgid "The schedule"
 msgstr ""
 
-#: admin/class-logview.php:598
+#: admin/class-logview.php:671
 msgctxt "log actor"
 msgid "Somebody on the server"
 msgstr ""
 
 #. translators: %s: user ID.
-#: admin/class-logview.php:609
+#: admin/class-logview.php:682
 msgctxt "log actor"
 msgid "A deleted user (#%s)"
 msgstr ""
 
 #. translators: %s: site ID.
-#: admin/class-logview.php:639
+#: admin/class-logview.php:712
 msgctxt "log site"
 msgid "A deleted site (#%s)"
 msgstr ""
 
-#: admin/class-logview.php:670
+#: admin/class-logview.php:743
 msgctxt "accessibility label"
 msgid "Log pages"
 msgstr ""
 
-#: admin/class-logview.php:672
+#: admin/class-logview.php:745
 msgctxt "log pagination"
 msgid "Newer"
 msgstr ""
 
 #. translators: 1: current page, 2: number of pages.
-#: admin/class-logview.php:678
+#: admin/class-logview.php:751
 msgctxt "log pagination"
 msgid "Page %1$s of %2$s"
 msgstr ""
 
-#: admin/class-logview.php:685
+#: admin/class-logview.php:758
 msgctxt "log pagination"
 msgid "Older"
 msgstr ""
 
-#: admin/class-logview.php:698
+#: admin/class-logview.php:771
 msgctxt "log source"
 msgid "Scheduled"
 msgstr ""
 
-#: admin/class-logview.php:699
+#: admin/class-logview.php:772
 msgctxt "log source"
 msgid "Run now"
 msgstr ""
 
-#: admin/class-logview.php:700
+#: admin/class-logview.php:773
 msgctxt "log source"
 msgid "WP-CLI"
 msgstr ""
 
-#: admin/class-logview.php:701
+#: admin/class-logview.php:774
 msgctxt "log source"
 msgid "Ability"
 msgstr ""
 
-#: admin/class-logview.php:728
+#: admin/class-logview.php:801
 msgctxt "log day"
 msgid "Today"
 msgstr ""
 
-#: admin/class-logview.php:732
+#: admin/class-logview.php:805
 msgctxt "log day"
 msgid "Yesterday"
 msgstr ""
 
-#: admin/class-logview.php:737
+#: admin/class-logview.php:810
 msgctxt "log day heading, this year"
 msgid "l j F"
 msgstr ""
 
-#: admin/class-logview.php:738
+#: admin/class-logview.php:811
 msgctxt "log day heading, another year"
 msgid "l j F Y"
 msgstr ""
 
-#: admin/class-logview.php:754
+#: admin/class-logview.php:827
 msgctxt "sweep duration"
 msgid "under a minute"
 msgstr ""
 
 #. translators: %s: how long the sweep took.
-#: admin/class-logview.php:759
+#: admin/class-logview.php:832
 msgctxt "log status"
 msgid "Completed in %s"
 msgstr ""
 
 #. translators: %s: how long the sweep took.
-#: admin/class-logview.php:760
+#: admin/class-logview.php:833
 msgctxt "log status"
 msgid "In progress"
 msgstr ""
 
 #. translators: %s: how long the sweep ran for.
-#: admin/class-logview.php:762
+#: admin/class-logview.php:835
 msgctxt "log status"
 msgid "Stopped part way after %s; the next sweep continues"
 msgstr ""
 
 #. translators: %s: number of revisions.
-#: admin/class-logview.php:106 admin/class-logview.php:234
+#: admin/class-logview.php:115 admin/class-logview.php:245
 msgctxt "log summary"
 msgid "%s revision"
 msgid_plural "%s revisions"
@@ -386,7 +411,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of posts.
-#: admin/class-logview.php:108 admin/class-logview.php:236
+#: admin/class-logview.php:117 admin/class-logview.php:247
 msgctxt "log summary"
 msgid "%s post"
 msgid_plural "%s posts"
@@ -394,7 +419,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of sweeps.
-#: admin/class-logview.php:110 admin/class-logview.php:238
+#: admin/class-logview.php:119 admin/class-logview.php:249
 msgctxt "log summary"
 msgid "%s sweep"
 msgid_plural "%s sweeps"
@@ -402,7 +427,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of weeks.
-#: admin/class-logview.php:264
+#: admin/class-logview.php:275
 msgctxt "log span"
 msgid "%s week"
 msgid_plural "%s weeks"
@@ -410,7 +435,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of months.
-#: admin/class-logview.php:266
+#: admin/class-logview.php:277
 msgctxt "log span"
 msgid "%s month"
 msgid_plural "%s months"
@@ -418,15 +443,29 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of days.
-#: admin/class-logview.php:268
+#: admin/class-logview.php:279
 msgctxt "log span"
 msgid "%s day"
 msgid_plural "%s days"
 msgstr[0] ""
 msgstr[1] ""
 
+#: admin/class-logview.php:363
+msgctxt "running total label"
+msgid "revision removed on the network since the plugin was installed"
+msgid_plural "revisions removed on the network since the plugin was installed"
+msgstr[0] ""
+msgstr[1] ""
+
+#: admin/class-logview.php:364
+msgctxt "running total label"
+msgid "revision removed since the plugin was installed"
+msgid_plural "revisions removed since the plugin was installed"
+msgstr[0] ""
+msgstr[1] ""
+
 #. translators: 1: number of revisions, 2: how far back, e.g. "14 days" or "12 weeks".
-#: admin/class-logview.php:336
+#: admin/class-logview.php:409
 msgctxt "accessibility label"
 msgid "%1$s revision removed in the last %2$s"
 msgid_plural "%1$s revisions removed in the last %2$s"
@@ -434,7 +473,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of revisions.
-#: admin/class-logview.php:362
+#: admin/class-logview.php:435
 msgctxt "chart tooltip"
 msgid "%s revision removed"
 msgid_plural "%s revisions removed"
@@ -442,7 +481,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of weeks.
-#: admin/class-logview.php:388
+#: admin/class-logview.php:461
 msgctxt "chart axis"
 msgid "%s week ago"
 msgid_plural "%s weeks ago"
@@ -450,7 +489,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of months.
-#: admin/class-logview.php:393
+#: admin/class-logview.php:466
 msgctxt "chart axis"
 msgid "%s month ago"
 msgid_plural "%s months ago"
@@ -458,7 +497,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of posts.
-#: admin/class-logview.php:526
+#: admin/class-logview.php:599
 msgctxt "log entry"
 msgid "revisions removed from %s post"
 msgid_plural "revisions removed from %s posts"
@@ -495,777 +534,792 @@ msgctxt "rating notice"
 msgid "Don't ask again"
 msgstr ""
 
-#: admin/class-ratingnotice.php:162 admin/class-settingspage.php:1749 admin/class-settingspage.php:1797 admin/class-settingspage.php:2057 admin/class-settingspage.php:2320
+#: admin/class-ratingnotice.php:162 admin/class-settingspage.php:1766 admin/class-settingspage.php:1814 admin/class-settingspage.php:2074 admin/class-settingspage.php:2337
 msgctxt "permission error"
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: admin/class-settingspage.php:148 admin/class-settingspage.php:149 admin/class-settingspage.php:164 admin/class-settingspage.php:165
+#: admin/class-settingspage.php:149 admin/class-settingspage.php:150 admin/class-settingspage.php:165 admin/class-settingspage.php:166
 msgctxt "admin menu and page title"
 msgid "Revision Retention"
 msgstr ""
 
-#: admin/class-settingspage.php:230
+#: admin/class-settingspage.php:231
 msgctxt "plugin action link"
 msgid "Settings"
 msgstr ""
 
-#: admin/class-settingspage.php:366 admin/class-settingspage.php:373
+#: admin/class-settingspage.php:367 admin/class-settingspage.php:374
 msgctxt "settings tab"
 msgid "Policy"
 msgstr ""
 
-#: admin/class-settingspage.php:367 admin/class-settingspage.php:382
+#: admin/class-settingspage.php:368 admin/class-settingspage.php:383
 msgctxt "settings tab"
 msgid "Sweep now"
 msgstr ""
 
-#: admin/class-settingspage.php:368 admin/class-settingspage.php:383
+#: admin/class-settingspage.php:369 admin/class-settingspage.php:384
 msgctxt "settings tab"
 msgid "Logs"
 msgstr ""
 
-#: admin/class-settingspage.php:374
+#: admin/class-settingspage.php:375
 msgctxt "settings tab"
 msgid "Post types"
 msgstr ""
 
-#: admin/class-settingspage.php:375
+#: admin/class-settingspage.php:376
 msgctxt "settings tab"
 msgid "Schedule"
 msgstr ""
 
-#: admin/class-settingspage.php:379
+#: admin/class-settingspage.php:380
 msgctxt "settings tab"
 msgid "Sites"
 msgstr ""
 
-#: admin/class-settingspage.php:384
+#: admin/class-settingspage.php:385
 msgctxt "settings tab"
 msgid "Advanced"
 msgstr ""
 
-#: admin/class-settingspage.php:486
+#: admin/class-settingspage.php:489
 msgctxt "statistic label"
-msgid "Revisions stored"
-msgstr ""
-
-#: admin/class-settingspage.php:490
-msgctxt "statistic label"
-msgid "Post types holding them"
+msgid "Removed since installation"
 msgstr ""
 
 #: admin/class-settingspage.php:494
 msgctxt "statistic label"
-msgid "Always kept per post"
+msgid "Revisions stored"
 msgstr ""
 
 #: admin/class-settingspage.php:498
 msgctxt "statistic label"
+msgid "Post types holding them"
+msgstr ""
+
+#: admin/class-settingspage.php:502
+msgctxt "statistic label"
+msgid "Always kept per post"
+msgstr ""
+
+#: admin/class-settingspage.php:506
+msgctxt "statistic label"
 msgid "Removed when older than"
 msgstr ""
 
-#: admin/class-settingspage.php:504 admin/class-settingspage.php:1135
+#: admin/class-settingspage.php:512 admin/class-settingspage.php:1143
 msgctxt "cron event state"
 msgid "Not booked"
 msgstr ""
 
-#: admin/class-settingspage.php:509
+#: admin/class-settingspage.php:517
 msgctxt "next sweep statistic"
 msgid "Due now"
 msgstr ""
 
-#: admin/class-settingspage.php:514
+#: admin/class-settingspage.php:522
 msgctxt "statistic label"
 msgid "Until the next sweep"
 msgstr ""
 
-#: admin/class-settingspage.php:530
+#: admin/class-settingspage.php:538
 msgctxt "screen introduction"
 msgid "These are the defaults for every site on this network. Sites may override them only while the switch at the bottom allows it."
 msgstr ""
 
-#: admin/class-settingspage.php:532
+#: admin/class-settingspage.php:540
 msgctxt "screen introduction"
 msgid "The retention policy for this site is set network wide and cannot be changed here."
 msgstr ""
 
-#: admin/class-settingspage.php:534
+#: admin/class-settingspage.php:542
 msgctxt "screen introduction"
 msgid "These settings override the network defaults for this site. Leave a field empty to inherit the value shown behind it."
 msgstr ""
 
-#: admin/class-settingspage.php:536
+#: admin/class-settingspage.php:544
 msgctxt "screen introduction"
 msgid "Revisions are kept per post: the newest few are always retained, and anything older than the threshold is removed by a scheduled sweep."
 msgstr ""
 
-#: admin/class-settingspage.php:562
+#: admin/class-settingspage.php:570
 msgctxt "network notice"
 msgid "This policy is set for the whole network. Only a network administrator can change it."
 msgstr ""
 
-#: admin/class-settingspage.php:573
+#: admin/class-settingspage.php:581
 msgctxt "network notice"
 msgid "This site follows the network policy and cannot override it."
 msgstr ""
 
-#: admin/class-settingspage.php:574
+#: admin/class-settingspage.php:582
 msgctxt "network notice"
 msgid "This site starts from the network defaults and overrides what it sets here."
 msgstr ""
 
-#: admin/class-settingspage.php:577
+#: admin/class-settingspage.php:585
 msgctxt "button label"
 msgid "Network settings"
 msgstr ""
 
-#: admin/class-settingspage.php:602
+#: admin/class-settingspage.php:610
 msgctxt "admin notice"
 msgid "Settings saved."
 msgstr ""
 
-#: admin/class-settingspage.php:603
+#: admin/class-settingspage.php:611
 msgctxt "admin notice"
 msgid "Saved, and these settings are now the defaults for every site on the network. This site has no settings of its own any more and follows those defaults, which is what it was already doing."
 msgstr ""
 
 #. translators: 1: number of revisions, e.g. "3 revisions", 2: number of posts, e.g. "2 posts".
-#: admin/class-settingspage.php:611 src/settings.js:77
+#: admin/class-settingspage.php:619 src/settings.js:77
 msgctxt "sweep result"
 msgid "%1$s would be removed from %2$s. Nothing has been deleted."
 msgstr ""
 
 #. translators: 1: number of revisions, e.g. "3 revisions", 2: number of posts, e.g. "2 posts".
-#: admin/class-settingspage.php:617 src/settings.js:75
+#: admin/class-settingspage.php:625 src/settings.js:75
 msgctxt "sweep result"
 msgid "%1$s removed from %2$s."
 msgstr ""
 
-#: admin/class-settingspage.php:637
+#: admin/class-settingspage.php:645
 msgctxt "admin notice"
 msgid "There is more to do; the rest continues in the background."
 msgstr ""
 
-#: admin/class-settingspage.php:685 admin/class-settingspage.php:1415
+#: admin/class-settingspage.php:693 admin/class-settingspage.php:1432
 msgctxt "column heading"
 msgid "Post type"
 msgstr ""
 
-#: admin/class-settingspage.php:686 admin/class-settingspage.php:1419
+#: admin/class-settingspage.php:694 admin/class-settingspage.php:1436
 msgctxt "column heading"
 msgid "Revisions"
 msgstr ""
 
-#: admin/class-settingspage.php:687
+#: admin/class-settingspage.php:695
 msgctxt "column heading"
 msgid "Keep"
 msgstr ""
 
-#: admin/class-settingspage.php:688 admin/class-settingspage.php:890 admin/class-settingspage.php:1421
+#: admin/class-settingspage.php:696 admin/class-settingspage.php:898 admin/class-settingspage.php:1438
 msgctxt "field label"
 msgid "Remove older than"
 msgstr ""
 
-#: admin/class-settingspage.php:689
+#: admin/class-settingspage.php:697
 msgctxt "column heading"
 msgid "Stored now"
 msgstr ""
 
-#: admin/class-settingspage.php:697 admin/class-settingspage.php:1449 admin/class-settingspage.php:2212
+#: admin/class-settingspage.php:705 admin/class-settingspage.php:1466 admin/class-settingspage.php:2229
 msgctxt "revision support state"
 msgid "On"
 msgstr ""
 
-#: admin/class-settingspage.php:697 admin/class-settingspage.php:2213
+#: admin/class-settingspage.php:705 admin/class-settingspage.php:2230
 msgctxt "revision support state"
 msgid "Off"
 msgstr ""
 
-#: admin/class-settingspage.php:753
+#: admin/class-settingspage.php:761
 msgctxt "admin notice"
 msgid "These settings were saved in another tab since this page was loaded. Saving here would put the older values back, so reload first."
 msgstr ""
 
-#: admin/class-settingspage.php:754 admin/class-tabsync.php:151
+#: admin/class-settingspage.php:762 admin/class-tabsync.php:151
 msgctxt "button label"
 msgid "Reload"
 msgstr ""
 
-#: admin/class-settingspage.php:782
+#: admin/class-settingspage.php:790
 msgctxt "field description"
 msgid "Leave a field empty to use the policy above. Switching revisions on for a post type that does not store them applies from the next time such a post is saved."
 msgstr ""
 
-#: admin/class-settingspage.php:827
+#: admin/class-settingspage.php:835
 msgctxt "button label"
 msgid "Save changes"
 msgstr ""
 
-#: admin/class-settingspage.php:833
+#: admin/class-settingspage.php:841
 msgctxt "button label"
 msgid "Save as network default"
 msgstr ""
 
-#: admin/class-settingspage.php:838
+#: admin/class-settingspage.php:846
 msgctxt "confirmation"
 msgid "This makes the settings on this screen the defaults for every site on the network. Sites with settings of their own keep them."
 msgstr ""
 
-#: admin/class-settingspage.php:839
+#: admin/class-settingspage.php:847
 msgctxt "confirmation title"
 msgid "Make these the network defaults?"
 msgstr ""
 
-#: admin/class-settingspage.php:879 admin/class-settingspage.php:1420
+#: admin/class-settingspage.php:887 admin/class-settingspage.php:1437
 msgctxt "field label"
 msgid "Always keep"
 msgstr ""
 
-#: admin/class-settingspage.php:884
+#: admin/class-settingspage.php:892
 msgctxt "field description"
 msgid "The newest revisions of every post, which are never removed however old they get. Use 0 to keep none, or -1 to keep every revision and never purge anything."
 msgstr ""
 
 #. translators: %s: the age inherited from the network.
 #. translators: %s: the value inherited from the network.
-#: admin/class-settingspage.php:902 admin/class-settingspage.php:2207 admin/class-settingspage.php:2242
+#: admin/class-settingspage.php:910 admin/class-settingspage.php:2224 admin/class-settingspage.php:2259
 msgctxt "inherited setting option"
 msgid "Inherit (%s)"
 msgstr ""
 
-#: admin/class-settingspage.php:910
+#: admin/class-settingspage.php:918
 msgctxt "field description"
 msgid "Revisions past this age are removed by the sweep, except for the newest ones above. Choose Never to switch the age threshold off and only cap the count."
 msgstr ""
 
-#: admin/class-settingspage.php:932
+#: admin/class-settingspage.php:940
 msgctxt "field label"
 msgid "Run automatically"
 msgstr ""
 
-#: admin/class-settingspage.php:934
+#: admin/class-settingspage.php:942
 msgctxt "checkbox label"
 msgid "Sweep old revisions in the background"
 msgstr ""
 
-#: admin/class-settingspage.php:935
+#: admin/class-settingspage.php:943
 msgctxt "field description"
 msgid "Each run works through the site in batches and books the next batch itself, so a large site is cleaned up over several runs instead of one long one."
 msgstr ""
 
-#: admin/class-settingspage.php:941
+#: admin/class-settingspage.php:949
 msgctxt "field label"
 msgid "How often"
 msgstr ""
 
-#: admin/class-settingspage.php:948
+#: admin/class-settingspage.php:956
 msgctxt "field label"
 msgid "Posts per batch"
 msgstr ""
 
-#: admin/class-settingspage.php:952
+#: admin/class-settingspage.php:960
 msgctxt "field description"
 msgid "How many posts one batch looks at. Lower this if a sweep is too heavy for the server, raise it to get through a large site sooner."
 msgstr ""
 
-#: admin/class-settingspage.php:957
+#: admin/class-settingspage.php:965
 msgctxt "field label"
 msgid "Revisions per batch"
 msgstr ""
 
-#: admin/class-settingspage.php:962
+#: admin/class-settingspage.php:970
 msgctxt "field description"
 msgid "The most a single batch may delete. It stops once it gets there and carries on next time, which keeps one post with thousands of revisions from turning a batch into a long job. The post being worked on is always finished first, so the count can overshoot a little. Use 0 for no cap."
 msgstr ""
 
-#: admin/class-settingspage.php:999 admin/class-settingspage.php:1002
+#: admin/class-settingspage.php:1007 admin/class-settingspage.php:1010
 msgctxt "field label"
 msgid "On these days"
 msgstr ""
 
-#: admin/class-settingspage.php:1014
+#: admin/class-settingspage.php:1022
 msgctxt "field description"
 msgid "With no day ticked, the sweep runs on Mondays."
 msgstr ""
 
-#: admin/class-settingspage.php:1019
+#: admin/class-settingspage.php:1027
 msgctxt "field label"
 msgid "Times"
 msgstr ""
 
-#: admin/class-settingspage.php:1023
+#: admin/class-settingspage.php:1031
 msgctxt "sweep repeat"
 msgid "Once"
 msgstr ""
 
-#: admin/class-settingspage.php:1024
+#: admin/class-settingspage.php:1032
 msgctxt "sweep repeat"
 msgid "Every hour"
 msgstr ""
 
-#: admin/class-settingspage.php:1025
+#: admin/class-settingspage.php:1033
 msgctxt "sweep repeat"
 msgid "Every few hours"
 msgstr ""
 
-#: admin/class-settingspage.php:1028
+#: admin/class-settingspage.php:1036
 msgctxt "field label"
 msgid "Hours between runs"
 msgstr ""
 
-#: admin/class-settingspage.php:1029
+#: admin/class-settingspage.php:1037
 msgctxt "sweep repeat, before the number of hours"
 msgid "every"
 msgstr ""
 
-#: admin/class-settingspage.php:1031
+#: admin/class-settingspage.php:1039
 msgctxt "sweep repeat, after the number of hours"
 msgid "hours"
 msgstr ""
 
-#: admin/class-settingspage.php:1033
+#: admin/class-settingspage.php:1041
 msgctxt "sweep repeat, before the time"
 msgid "at"
 msgstr ""
 
-#: admin/class-settingspage.php:1034
+#: admin/class-settingspage.php:1042
 msgctxt "sweep repeat, before the first time"
 msgid "from"
 msgstr ""
 
-#: admin/class-settingspage.php:1036
+#: admin/class-settingspage.php:1044
 msgctxt "field label"
 msgid "Time"
 msgstr ""
 
-#: admin/class-settingspage.php:1040
+#: admin/class-settingspage.php:1048
 msgctxt "field label"
 msgid "Minutes past the hour"
 msgstr ""
 
-#: admin/class-settingspage.php:1051
+#: admin/class-settingspage.php:1059
 msgctxt "field description"
 msgid "Every hour runs all day at the minutes chosen. Every few hours starts at the time chosen and stops at midnight: every 3 hours from 09:25 runs at 09:25, 12:25, 15:25, 18:25 and 21:25. Times are in each site's own timezone. A large site may take several batches, a minute apart, to finish."
 msgstr ""
 
-#: admin/class-settingspage.php:1052
+#: admin/class-settingspage.php:1060
 msgctxt "field description"
 msgid "Every hour runs all day at the minutes chosen. Every few hours starts at the time chosen and stops at midnight: every 3 hours from 09:25 runs at 09:25, 12:25, 15:25, 18:25 and 21:25. Times are in the site's timezone, set under Settings, General. A large site may take several batches, a minute apart, to finish."
 msgstr ""
 
-#: admin/class-settingspage.php:1078
+#: admin/class-settingspage.php:1086
 msgctxt "cron event description"
 msgid "Sweeps the next batch, or starts the next full sweep."
 msgstr ""
 
-#: admin/class-settingspage.php:1079
+#: admin/class-settingspage.php:1087
 msgctxt "cron event description"
 msgid "Deletes log entries older than the retention, once a day."
 msgstr ""
 
-#: admin/class-settingspage.php:1083
+#: admin/class-settingspage.php:1091
 msgctxt "section heading"
 msgid "Cron events"
 msgstr ""
 
-#: admin/class-settingspage.php:1085
+#: admin/class-settingspage.php:1093
 msgctxt "section description"
 msgid "WP Crontrol is active, so these events can be inspected, run straight away or removed from its Cron Events screen."
 msgstr ""
 
-#: admin/class-settingspage.php:1091
+#: admin/class-settingspage.php:1099
 msgctxt "column heading"
 msgid "Event"
 msgstr ""
 
-#: admin/class-settingspage.php:1092
+#: admin/class-settingspage.php:1100
 msgctxt "column heading"
 msgid "Next run"
 msgstr ""
 
-#: admin/class-settingspage.php:1093
+#: admin/class-settingspage.php:1101
 msgctxt "column heading"
 msgid "Actions"
 msgstr ""
 
-#: admin/class-settingspage.php:1109
+#: admin/class-settingspage.php:1117
 msgctxt "link label"
 msgid "View in WP Crontrol"
 msgstr ""
 
-#: admin/class-settingspage.php:1119
+#: admin/class-settingspage.php:1127
 msgctxt "button label"
 msgid "Open all in WP Crontrol"
 msgstr ""
 
 #. translators: %s: time until the event runs, e.g. "5 minutes".
-#: admin/class-settingspage.php:1143
+#: admin/class-settingspage.php:1151
 msgctxt "cron event state"
 msgid "In %s"
 msgstr ""
 
 #. translators: %s: how long ago the event was due, e.g. "3 hours".
-#: admin/class-settingspage.php:1145
+#: admin/class-settingspage.php:1153
 msgctxt "cron event state"
 msgid "Overdue by %s"
 msgstr ""
 
 #. translators: %s: how long the oldest scheduled event has been waiting, e.g. "3 hours".
-#: admin/class-settingspage.php:1172
+#: admin/class-settingspage.php:1180
 msgctxt "cron health"
 msgid "WP-Cron does not seem to be running: scheduled events are %s overdue, so scheduled sweeps will not happen either."
 msgstr ""
 
-#: admin/class-settingspage.php:1175
+#: admin/class-settingspage.php:1183
 msgctxt "cron health"
 msgid "WP-Cron is started by visits to the site, so a site nobody visits, or a server that blocks requests to itself, holds it up. A server cron job that calls wp-cron.php, or runs \"wp cron event run --due-now\", fixes both."
 msgstr ""
 
-#: admin/class-settingspage.php:1176
+#: admin/class-settingspage.php:1184
 msgctxt "cron health"
 msgid "DISABLE_WP_CRON is set, so visits do not start WP-Cron and a server cron job has to. Add one that calls wp-cron.php, or runs \"wp cron event run --due-now\", every few minutes."
 msgstr ""
 
-#: admin/class-settingspage.php:1179
+#: admin/class-settingspage.php:1187
 msgctxt "cron health"
 msgid "WP-Cron is running. DISABLE_WP_CRON is set, so it is started by a server cron job rather than by visits, and nothing in the schedule is overdue."
 msgstr ""
 
-#: admin/class-settingspage.php:1182
+#: admin/class-settingspage.php:1190
 msgctxt "cron health"
 msgid "WP-Cron is running. It is started by visits to the site, and nothing in the schedule is overdue."
 msgstr ""
 
 #. translators: %s: how long ago, e.g. "2 hours".
-#: admin/class-settingspage.php:1191
+#: admin/class-settingspage.php:1199
 msgctxt "cron health"
 msgid "The scheduled sweep last ran %s ago."
 msgstr ""
 
-#: admin/class-settingspage.php:1221
+#: admin/class-settingspage.php:1229
 msgctxt "field label"
 msgid "Log"
 msgstr ""
 
-#: admin/class-settingspage.php:1223
+#: admin/class-settingspage.php:1231
 msgctxt "checkbox label"
 msgid "Keep a log of every sweep that removes revisions"
 msgstr ""
 
-#: admin/class-settingspage.php:1224
+#: admin/class-settingspage.php:1232
 msgctxt "field description"
 msgid "Records who or what ran each sweep, the schedule, somebody on this screen or WP-CLI, and how many revisions it removed. Previews are never logged."
 msgstr ""
 
-#: admin/class-settingspage.php:1229
+#: admin/class-settingspage.php:1237
 msgctxt "field label"
 msgid "Keep entries for"
 msgstr ""
 
-#: admin/class-settingspage.php:1233
+#: admin/class-settingspage.php:1241
 msgctxt "field description"
 msgid "Older entries are deleted once a day."
 msgstr ""
 
-#: admin/class-settingspage.php:1241
+#: admin/class-settingspage.php:1249
 msgctxt "field description"
 msgid "Each site keeps its own log, next to its own revisions. Below are the logs of every site together; a site's own screen shows just that site."
 msgstr ""
 
-#: admin/class-settingspage.php:1263
+#: admin/class-settingspage.php:1271
 msgctxt "field label"
 msgid "Overrides"
 msgstr ""
 
-#: admin/class-settingspage.php:1267
+#: admin/class-settingspage.php:1275
 msgctxt "checkbox label"
 msgid "Let each site override these defaults"
 msgstr ""
 
-#: admin/class-settingspage.php:1269
+#: admin/class-settingspage.php:1277
 msgctxt "field description"
 msgid "With this off, every site follows the policy above and its own screen only reports it. Overrides a site saved earlier are kept and take effect again when this is switched back on."
 msgstr ""
 
-#: admin/class-settingspage.php:1291
+#: admin/class-settingspage.php:1299
 msgctxt "field label"
 msgid "Dashboard widget"
 msgstr ""
 
-#: admin/class-settingspage.php:1293
+#: admin/class-settingspage.php:1301
 msgctxt "checkbox label"
 msgid "Enable dashboard widget"
 msgstr ""
 
-#: admin/class-settingspage.php:1298
+#: admin/class-settingspage.php:1306
 msgctxt "field description"
 msgid "Shows the sweeps of the last two weeks, totals and a bar per day, on the Dashboard of every site that does not switch it off, and the sweeps of every site on the network Dashboard."
 msgstr ""
 
-#: admin/class-settingspage.php:1299
+#: admin/class-settingspage.php:1307
 msgctxt "field description"
 msgid "Shows the sweeps of the last two weeks, totals and a bar per day, on the Dashboard, with a link to the Logs tab."
 msgstr ""
 
-#: admin/class-settingspage.php:1306
+#: admin/class-settingspage.php:1314
 msgctxt "field label"
 msgid "Who sees it"
 msgstr ""
 
-#: admin/class-settingspage.php:1310
+#: admin/class-settingspage.php:1318
 msgctxt "field label"
 msgid "Walkthrough"
 msgstr ""
 
-#: admin/class-settingspage.php:1312
+#: admin/class-settingspage.php:1320
 msgctxt "checkbox label"
 msgid "Offer the walkthrough of this screen"
 msgstr ""
 
-#: admin/class-settingspage.php:1317
+#: admin/class-settingspage.php:1325
 msgctxt "field description"
 msgid "Adds a Start walkthrough link to the plugin on the Plugins screen, and at the foot of this screen, on the network and on every site that does not switch it off. It never starts by itself."
 msgstr ""
 
-#: admin/class-settingspage.php:1318
+#: admin/class-settingspage.php:1326
 msgctxt "field description"
 msgid "Adds a Start walkthrough link to the plugin on the Plugins screen, and at the foot of this screen. It never starts by itself."
 msgstr ""
 
-#: admin/class-settingspage.php:1325
+#: admin/class-settingspage.php:1334
+msgctxt "field label"
+msgid "Reuse revision counts for"
+msgstr ""
+
+#: admin/class-settingspage.php:1338
+msgctxt "field description"
+msgid "Counting every revision is a heavy query, so the numbers on this screen, in WP-CLI and in the abilities are reused for this long. They are counted again after every sweep, so a quiet site can keep them for days."
+msgstr ""
+
+#: admin/class-settingspage.php:1342
 msgctxt "field label"
 msgid "On removal"
 msgstr ""
 
-#: admin/class-settingspage.php:1327
+#: admin/class-settingspage.php:1344
 msgctxt "checkbox label"
 msgid "Remove all data of this plugin when it is uninstalled"
 msgstr ""
 
-#: admin/class-settingspage.php:1328
+#: admin/class-settingspage.php:1345
 msgctxt "field description"
 msgid "Deletes these settings. Revisions already removed cannot be brought back either way."
 msgstr ""
 
-#: admin/class-settingspage.php:1354
+#: admin/class-settingspage.php:1371
 msgctxt "user role"
 msgid "Network administrator"
 msgstr ""
 
-#: admin/class-settingspage.php:1358
+#: admin/class-settingspage.php:1375
 msgctxt "accessibility label"
 msgid "Roles that see the dashboard widget and the log"
 msgstr ""
 
-#: admin/class-settingspage.php:1378
+#: admin/class-settingspage.php:1395
 msgctxt "user role note"
 msgid "(set by the network)"
 msgstr ""
 
-#: admin/class-settingspage.php:1384
+#: admin/class-settingspage.php:1401
 msgctxt "field description"
 msgid "Besides the widget, these roles may open the Logs tab, read only, without seeing any of the settings. Administrators always can. Nothing is shown to anybody while the widget is switched off."
 msgstr ""
 
-#: admin/class-settingspage.php:1417
+#: admin/class-settingspage.php:1434
 msgctxt "column heading"
 msgid "Stored"
 msgstr ""
 
-#: admin/class-settingspage.php:1443 admin/class-settingspage.php:2403
+#: admin/class-settingspage.php:1460 admin/class-settingspage.php:2420
 msgctxt "stored revision count"
 msgid "None"
 msgstr ""
 
 #. translators: %s: post type label.
-#: admin/class-settingspage.php:1457
+#: admin/class-settingspage.php:1474
 msgctxt "accessibility label"
 msgid "Store revisions for %s"
 msgstr ""
 
 #. translators: %s: post type label.
-#: admin/class-settingspage.php:1462
+#: admin/class-settingspage.php:1479
 msgctxt "checkbox label"
 msgid "Enable"
 msgstr ""
 
 #. translators: %s: post type label.
-#: admin/class-settingspage.php:1475
+#: admin/class-settingspage.php:1492
 msgctxt "accessibility label"
 msgid "Revisions to always keep for %s"
 msgstr ""
 
 #. translators: %s: the age set for the whole site.
-#: admin/class-settingspage.php:1486
+#: admin/class-settingspage.php:1503
 msgctxt "inherited setting option"
 msgid "Policy above (%s)"
 msgstr ""
 
 #. translators: %s: post type label.
-#: admin/class-settingspage.php:1491
+#: admin/class-settingspage.php:1508
 msgctxt "accessibility label"
 msgid "Age after which revisions of %s are removed"
 msgstr ""
 
 #. translators: %s: number of post types.
-#: admin/class-settingspage.php:1508
+#: admin/class-settingspage.php:1525
 msgctxt "button label"
 msgid "Hide the post types without revisions"
 msgstr ""
 
 #. translators: %s: time until the next scheduled sweep.
-#: admin/class-settingspage.php:1642
+#: admin/class-settingspage.php:1659
 msgctxt "sweep status"
 msgid "The next one is due in %s."
 msgstr ""
 
 #. translators: %s: how long ago the next scheduled sweep was due, e.g. "2 minutes".
-#: admin/class-settingspage.php:1644
+#: admin/class-settingspage.php:1661
 msgctxt "sweep status"
 msgid "The next one was due %s ago and runs as soon as WP-Cron does."
 msgstr ""
 
-#: admin/class-settingspage.php:1652
+#: admin/class-settingspage.php:1669
 msgctxt "button label"
 msgid "Preview"
 msgstr ""
 
-#: admin/class-settingspage.php:1656
+#: admin/class-settingspage.php:1673
 msgctxt "button label"
 msgid "Run now"
 msgstr ""
 
-#: admin/class-settingspage.php:1660 admin/class-settingspage.php:2003
+#: admin/class-settingspage.php:1677 admin/class-settingspage.php:2020
 msgctxt "button label"
 msgid "Stop"
 msgstr ""
 
-#: admin/class-settingspage.php:1673 admin/class-settingspage.php:2016
+#: admin/class-settingspage.php:1690 admin/class-settingspage.php:2033
 msgctxt "accessibility label"
 msgid "Sweep progress"
 msgstr ""
 
-#: admin/class-settingspage.php:1685 admin/class-settingspage.php:2028
+#: admin/class-settingspage.php:1702 admin/class-settingspage.php:2045
 msgctxt "column heading"
 msgid "Post"
 msgstr ""
 
-#: admin/class-settingspage.php:1686 admin/class-settingspage.php:2030
+#: admin/class-settingspage.php:1703 admin/class-settingspage.php:2047
 msgctxt "column heading"
 msgid "Type"
 msgstr ""
 
-#: admin/class-settingspage.php:1687 admin/class-settingspage.php:2031
+#: admin/class-settingspage.php:1704 admin/class-settingspage.php:2048
 msgctxt "column heading"
 msgid "Removing"
 msgstr ""
 
-#: admin/class-settingspage.php:1688 admin/class-settingspage.php:2032
+#: admin/class-settingspage.php:1705 admin/class-settingspage.php:2049
 msgctxt "column heading"
 msgid "Remaining"
 msgstr ""
 
-#: admin/class-settingspage.php:1698
+#: admin/class-settingspage.php:1715
 msgctxt "field description"
 msgid "Preview goes through the whole site and reports what the policy would remove, without deleting anything. Run now does the same and deletes as it goes, batch after batch, until the site is clean. Either one can be stopped, and the schedule picks up whatever is left."
 msgstr ""
 
-#: admin/class-settingspage.php:1702
+#: admin/class-settingspage.php:1719
 msgctxt "field description"
 msgid "This network keeps the retention policy to itself, so only a network administrator can sweep this site. The scheduled sweep still runs if the network has it switched on."
 msgstr ""
 
-#: admin/class-settingspage.php:1721
+#: admin/class-settingspage.php:1738
 msgctxt "sweep status"
 msgid "A sweep is part way through this site and continues from where it stopped."
 msgstr ""
 
-#: admin/class-settingspage.php:1725
+#: admin/class-settingspage.php:1742
 msgctxt "sweep status"
 msgid "No sweep has finished on this site yet."
 msgstr ""
 
-#: admin/class-settingspage.php:1758 admin/class-settingspage.php:2328
+#: admin/class-settingspage.php:1775 admin/class-settingspage.php:2345
 msgctxt "permission error"
 msgid "The retention policy for this site is set network wide, so only a network administrator can sweep it."
 msgstr ""
 
-#: admin/class-settingspage.php:1936
+#: admin/class-settingspage.php:1953
 msgctxt "sweep error"
 msgid "Another sweep is running on this site right now, from the schedule, WP-CLI or an earlier batch that is still being finished. Wait a minute and try again."
 msgstr ""
 
 #. translators: %s: number of sites on the network the plugin is active on.
-#: admin/class-settingspage.php:1979
+#: admin/class-settingspage.php:1996
 msgctxt "sweep status"
 msgid "Revisions live in each site's own database, so a sweep belongs to the site rather than to the network."
 msgstr ""
 
-#: admin/class-settingspage.php:1985
+#: admin/class-settingspage.php:2002
 msgctxt "button label"
 msgid "Preview every site"
 msgstr ""
 
-#: admin/class-settingspage.php:1993
+#: admin/class-settingspage.php:2010
 msgctxt "confirmation"
 msgid "This permanently deletes revisions on every site on the network that has the sweep switched on, under each site's own policy. It cannot be undone."
 msgstr ""
 
-#: admin/class-settingspage.php:1994
+#: admin/class-settingspage.php:2011
 msgctxt "confirmation title"
 msgid "Sweep every site now?"
 msgstr ""
 
-#: admin/class-settingspage.php:1997
+#: admin/class-settingspage.php:2014
 msgctxt "button label"
 msgid "Sweep every site now"
 msgstr ""
 
-#: admin/class-settingspage.php:2000
+#: admin/class-settingspage.php:2017
 msgctxt "button label"
 msgid "Schedule a sweep on every site"
 msgstr ""
 
-#: admin/class-settingspage.php:2029
+#: admin/class-settingspage.php:2046
 msgctxt "column heading"
 msgid "Site"
 msgstr ""
 
-#: admin/class-settingspage.php:2042
+#: admin/class-settingspage.php:2059
 msgctxt "field description"
 msgid "Preview every site walks the whole network and reports what the policy would remove, without deleting anything. Sweep every site now does the same and deletes as it goes, site after site, and logs what it removed on each one. It can be stopped, and the schedule picks up whatever is left. Schedule a sweep on every site leaves the work to WP-Cron instead, starting each site within the next few minutes. Both pass over the sites that have switched the sweep off."
 msgstr ""
 
 #. translators: %s: the value inherited from the network.
-#: admin/class-settingspage.php:2208
+#: admin/class-settingspage.php:2225
 msgctxt "inherited boolean value"
 msgid "off"
 msgstr ""
 
 #. translators: %s: the value inherited from the network.
-#: admin/class-settingspage.php:2208
+#: admin/class-settingspage.php:2225
 msgctxt "inherited boolean value"
 msgid "on"
 msgstr ""
 
-#: admin/class-settingspage.php:2264 admin/class-settingspage.php:2302
+#: admin/class-settingspage.php:2281 admin/class-settingspage.php:2319
 msgctxt "permission error"
 msgid "You are not allowed to change these settings."
 msgstr ""
 
-#: admin/class-settingspage.php:2270
+#: admin/class-settingspage.php:2287
 msgctxt "permission error"
 msgid "The retention policy for this site is set network wide."
 msgstr ""
 
-#: admin/class-settingspage.php:2400
+#: admin/class-settingspage.php:2417
 msgctxt "revisions kept"
 msgid "All"
 msgstr ""
 
 #. translators: %s: number of sites.
-#: admin/class-settingspage.php:606
+#: admin/class-settingspage.php:614
 msgctxt "admin notice"
 msgid "A sweep is booked on %s site."
 msgid_plural "A sweep is booked on %s sites."
@@ -1273,7 +1327,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of sites.
-#: admin/class-settingspage.php:631
+#: admin/class-settingspage.php:639
 msgctxt "admin notice"
 msgid "%s site has the scheduled sweep switched off and was left alone."
 msgid_plural "%s sites have the scheduled sweep switched off and were left alone."
@@ -1281,7 +1335,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of revisions.
-#: admin/class-settingspage.php:659 src/settings.js:30
+#: admin/class-settingspage.php:667 src/settings.js:30
 msgctxt "sweep count"
 msgid "%s revision"
 msgid_plural "%s revisions"
@@ -1289,7 +1343,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of posts.
-#: admin/class-settingspage.php:671 src/settings.js:34
+#: admin/class-settingspage.php:679 src/settings.js:34
 msgctxt "sweep count"
 msgid "%s post"
 msgid_plural "%s posts"
@@ -1297,7 +1351,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of post types.
-#: admin/class-settingspage.php:1507 admin/class-settingspage.php:1512
+#: admin/class-settingspage.php:1524 admin/class-settingspage.php:1529
 msgctxt "button label"
 msgid "Show %s post type without revisions"
 msgid_plural "Show %s post types without revisions"
@@ -1305,7 +1359,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: how long ago the last sweep finished, 2: number of revisions it removed.
-#: admin/class-settingspage.php:1730
+#: admin/class-settingspage.php:1747
 msgctxt "sweep status"
 msgid "The last sweep finished %1$s ago and removed %2$s revision."
 msgid_plural "The last sweep finished %1$s ago and removed %2$s revisions."
@@ -1313,7 +1367,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of sites on the network the plugin is active on.
-#: admin/class-settingspage.php:1975
+#: admin/class-settingspage.php:1992
 msgctxt "sweep status"
 msgid "Revision Retention is active on %s site."
 msgid_plural "Revision Retention is active on %s sites."
@@ -1866,128 +1920,183 @@ msgctxt "activation error"
 msgid "Revision Retention requires WordPress %1$s or newer, but this site runs WordPress %2$s. The plugin has been deactivated. Please update WordPress and activate the plugin again."
 msgstr ""
 
-#: includes/class-settings.php:229
+#: includes/class-settings.php:257
 msgctxt "sweep interval"
 msgid "Every hour"
 msgstr ""
 
-#: includes/class-settings.php:230
+#: includes/class-settings.php:258
 msgctxt "sweep interval"
 msgid "Every 4 hours"
 msgstr ""
 
-#: includes/class-settings.php:231
+#: includes/class-settings.php:259
 msgctxt "sweep interval"
 msgid "Every 12 hours (twice a day)"
 msgstr ""
 
-#: includes/class-settings.php:232
+#: includes/class-settings.php:260
 msgctxt "sweep interval"
 msgid "Once a day"
 msgstr ""
 
-#: includes/class-settings.php:233
+#: includes/class-settings.php:261
 msgctxt "sweep interval"
 msgid "Once a week"
 msgstr ""
 
-#: includes/class-settings.php:234
+#: includes/class-settings.php:262
 msgctxt "sweep interval"
 msgid "Every 14 days"
 msgstr ""
 
-#: includes/class-settings.php:235
+#: includes/class-settings.php:263
 msgctxt "sweep interval"
 msgid "Once a month"
 msgstr ""
 
-#: includes/class-settings.php:236
+#: includes/class-settings.php:264
 msgctxt "sweep interval"
 msgid "On chosen days of the week"
 msgstr ""
 
-#: includes/class-settings.php:247
+#: includes/class-settings.php:275
 msgctxt "log retention"
 msgid "One week"
 msgstr ""
 
-#: includes/class-settings.php:248
+#: includes/class-settings.php:276
 msgctxt "log retention"
 msgid "One month"
 msgstr ""
 
-#: includes/class-settings.php:249
+#: includes/class-settings.php:277
 msgctxt "log retention"
 msgid "Three months"
 msgstr ""
 
-#: includes/class-settings.php:250
+#: includes/class-settings.php:278
 msgctxt "log retention"
 msgid "Six months"
 msgstr ""
 
-#: includes/class-settings.php:251
+#: includes/class-settings.php:279
 msgctxt "log retention"
 msgid "One year"
 msgstr ""
 
-#: includes/class-settings.php:280
+#: includes/class-settings.php:303
+msgctxt "counts cache"
+msgid "5 minutes"
+msgstr ""
+
+#: includes/class-settings.php:304
+msgctxt "counts cache"
+msgid "10 minutes"
+msgstr ""
+
+#: includes/class-settings.php:305
+msgctxt "counts cache"
+msgid "15 minutes"
+msgstr ""
+
+#: includes/class-settings.php:306
+msgctxt "counts cache"
+msgid "30 minutes"
+msgstr ""
+
+#: includes/class-settings.php:307
+msgctxt "counts cache"
+msgid "1 hour"
+msgstr ""
+
+#: includes/class-settings.php:308
+msgctxt "counts cache"
+msgid "3 hours"
+msgstr ""
+
+#: includes/class-settings.php:309
+msgctxt "counts cache"
+msgid "6 hours"
+msgstr ""
+
+#: includes/class-settings.php:310
+msgctxt "counts cache"
+msgid "12 hours"
+msgstr ""
+
+#: includes/class-settings.php:311
+msgctxt "counts cache"
+msgid "1 day"
+msgstr ""
+
+#: includes/class-settings.php:312
+msgctxt "counts cache"
+msgid "3 days"
+msgstr ""
+
+#: includes/class-settings.php:313
+msgctxt "counts cache"
+msgid "1 week"
+msgstr ""
+
+#: includes/class-settings.php:338
 msgctxt "age threshold"
 msgid "Never"
 msgstr ""
 
-#: includes/class-settings.php:281
+#: includes/class-settings.php:339
 msgctxt "age threshold"
 msgid "7 days"
 msgstr ""
 
-#: includes/class-settings.php:282
+#: includes/class-settings.php:340
 msgctxt "age threshold"
 msgid "14 days"
 msgstr ""
 
-#: includes/class-settings.php:283
+#: includes/class-settings.php:341
 msgctxt "age threshold"
 msgid "30 days"
 msgstr ""
 
-#: includes/class-settings.php:284
+#: includes/class-settings.php:342
 msgctxt "age threshold"
 msgid "60 days"
 msgstr ""
 
-#: includes/class-settings.php:285
+#: includes/class-settings.php:343
 msgctxt "age threshold"
 msgid "90 days"
 msgstr ""
 
-#: includes/class-settings.php:286
+#: includes/class-settings.php:344
 msgctxt "age threshold"
 msgid "180 days"
 msgstr ""
 
-#: includes/class-settings.php:287
+#: includes/class-settings.php:345
 msgctxt "age threshold"
 msgid "1 year"
 msgstr ""
 
-#: includes/class-settings.php:288
+#: includes/class-settings.php:346
 msgctxt "age threshold"
 msgid "2 years"
 msgstr ""
 
-#: includes/class-settings.php:289
+#: includes/class-settings.php:347
 msgctxt "age threshold"
 msgid "3 years"
 msgstr ""
 
-#: includes/class-settings.php:290
+#: includes/class-settings.php:348
 msgctxt "age threshold"
 msgid "5 years"
 msgstr ""
 
 #. translators: %s: number of days.
-#: includes/class-settings.php:309
+#: includes/class-settings.php:367
 msgctxt "age threshold"
 msgid "%s day"
 msgid_plural "%s days"
@@ -2034,74 +2143,74 @@ msgctxt "sweep progress"
 msgid "%1$s found, %2$s checked"
 msgstr ""
 
-#: src/settings.js:429 src/settings.js:432
+#: src/settings.js:445 src/settings.js:448
 msgctxt "affected posts list"
 msgid "(no title)"
 msgstr ""
 
-#: src/settings.js:473
+#: src/settings.js:489
 msgctxt "sweep error"
 msgid "The connection dropped before the server answered. The batch may still have run, so a reload of this page shows where the sweep stands."
 msgstr ""
 
-#: src/settings.js:474
+#: src/settings.js:490
 msgctxt "sweep error"
 msgid "The connection dropped before the server answered. A preview deletes nothing, so it is safe to start it again."
 msgstr ""
 
-#: src/settings.js:490
+#: src/settings.js:506
 msgctxt "sweep error"
 msgid "The server took more than five minutes over this batch and may still be working on it. Reload this page in a few minutes to see where the sweep stands."
 msgstr ""
 
-#: src/settings.js:491
+#: src/settings.js:507
 msgctxt "sweep error"
 msgid "The server took more than five minutes over this batch. A preview deletes nothing, so it is safe to start it again in a few minutes."
 msgstr ""
 
 #. translators: %s: HTTP status code, e.g. "502".
-#: src/settings.js:546
+#: src/settings.js:562
 msgctxt "sweep error"
 msgid "The server answered with error %s instead of finishing the batch. The site's error log will say why."
 msgstr ""
 
-#: src/settings.js:556
+#: src/settings.js:572
 msgctxt "sweep error"
 msgid "The server answered with something other than data, which usually means another plugin printed a PHP warning. The site's error log will say what it was."
 msgstr ""
 
-#: src/settings.js:562
+#: src/settings.js:578
 msgctxt "sweep error"
 msgid "The sweep could not be completed."
 msgstr ""
 
-#: src/settings.js:666
+#: src/settings.js:682
 msgctxt "sweep progress"
 msgid "Starting…"
 msgstr ""
 
-#: src/settings.js:678
+#: src/settings.js:694
 msgctxt "sweep result"
 msgid "Stopped. The schedule will finish the rest."
 msgstr ""
 
-#: src/settings.js:679
+#: src/settings.js:695
 msgctxt "sweep result"
 msgid "Stopped part way, so this covers only the posts checked so far."
 msgstr ""
 
-#: src/settings.js:709
+#: src/settings.js:725
 msgctxt "sweep progress"
 msgid "Stopping after this batch…"
 msgstr ""
 
-#: src/settings.js:786
+#: src/settings.js:802
 msgctxt "button label"
 msgid "Cancel"
 msgstr ""
 
 #. translators: %s: number of posts.
-#: src/settings.js:459
+#: src/settings.js:475
 msgctxt "affected posts list"
 msgid "And %s more post."
 msgid_plural "And %s more posts."
