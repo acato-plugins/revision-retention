@@ -422,6 +422,59 @@
 	font-size: 12px;
 }
 
+/* The running total leads the row, tinted so it reads first. */
+.rvrt-settings .rvrt-stats .rvrt-stat-highlight {
+	background: color-mix(in srgb, var(--rvrt-accent) 10%, var(--rvrt-surface));
+}
+
+.rvrt-settings .rvrt-stat-link {
+	color: inherit;
+	display: block;
+	text-decoration: none;
+}
+
+.rvrt-settings .rvrt-stat-link:hover .rvrt-stat-label {
+	text-decoration: underline;
+}
+
+.rvrt-settings .rvrt-stat-highlight .rvrt-stat-value {
+	color: var(--rvrt-accent-strong);
+	font-variant-numeric: tabular-nums;
+}
+
+/* The same total as a headline on the network's Logs tab and in the widget. */
+.rvrt-settings .rvrt-lifetime,
+.rvrt-widget .rvrt-lifetime {
+	align-items: baseline;
+	background: color-mix(in srgb, var(--rvrt-accent) 10%, var(--rvrt-surface));
+	border-inline-start: 4px solid var(--rvrt-accent-strong);
+	border-radius: var(--rvrt-radius);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25em 0.6em;
+	margin-block: 1.25em;
+	padding-block: 0.9em;
+	padding-inline: 1.2em;
+}
+
+.rvrt-widget .rvrt-lifetime {
+	margin-block: 0 1em;
+}
+
+.rvrt-settings .rvrt-lifetime-value,
+.rvrt-widget .rvrt-lifetime-value {
+	color: var(--rvrt-accent-strong);
+	font-size: 28px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	line-height: 1.2;
+}
+
+.rvrt-settings .rvrt-lifetime-label,
+.rvrt-widget .rvrt-lifetime-label {
+	color: var(--rvrt-muted);
+}
+
 /* Network ----------------------------------------------------------------- */
 
 .rvrt-settings .rvrt-network-link {

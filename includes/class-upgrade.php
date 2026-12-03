@@ -72,6 +72,10 @@ final class Upgrade extends Singleton {
 		// once, rather than looking it up on every admin screen.
 		RatingNotice::remember_install();
 
+		// Sites that swept before the running totals existed start them from
+		// what their log still holds.
+		Tally::seed();
+
 		update_option( self::VERSION_OPTION, RVRT_VERSION, true );
 	}
 
